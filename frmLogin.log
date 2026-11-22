@@ -1,0 +1,26 @@
+Line 2: Could not create reference: '{B8E08839-3214-11D6-9D02-000000000000}#2.2#0'.
+Line 18: Class TextBoxMultiUso22.TextMU of control TextMU2 was not a loaded control class.
+Line 47: Class TextBoxMultiUso22.TextMU of control TextMU1 was not a loaded control class.
+Line 24: The property name _ExtentX in TextMU2 is invalid.
+Line 25: The property name _ExtentY in TextMU2 is invalid.
+Line 26: The property name Text in TextMU2 is invalid.
+Line 27: The property name TypeFormat in TextMU2 is invalid.
+Line 28: The property name Decimals in TextMU2 is invalid.
+Line 29: The property name AutoSkip in TextMU2 is invalid.
+Line 30: The property name AutoTab in TextMU2 is invalid.
+Line 41: The property name TextFormat in TextMU2 is invalid.
+Line 42: The property name BrowseFileInitDir in TextMU2 is invalid.
+Line 43: The property name BrowseFileFilter in TextMU2 is invalid.
+Line 44: The property name BackColorOnFocus in TextMU2 is invalid.
+Line 45: The property name Alignment in TextMU2 is invalid.
+Line 53: The property name _ExtentX in TextMU1 is invalid.
+Line 54: The property name _ExtentY in TextMU1 is invalid.
+Line 55: The property name Text in TextMU1 is invalid.
+Line 56: The property name AutoSkip in TextMU1 is invalid.
+Line 57: The property name AutoTab in TextMU1 is invalid.
+Line 68: The property name MaxLength in TextMU1 is invalid.
+Line 69: The property name UseParensForNegative in TextMU1 is invalid.
+Line 70: The property name TextFormat in TextMU1 is invalid.
+Line 71: The property name BrowseFileInitDir in TextMU1 is invalid.
+Line 72: The property name BrowseFileFilter in TextMU1 is invalid.
+Line 73: The property name BackColorOnFocus in TextMU1 is invalid.

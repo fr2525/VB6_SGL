@@ -1,0 +1,11 @@
+Line 13: Class MSFlexGridLib.MSFlexGrid of control MsflxOrca was not a loaded control class.
+Line 19: The property name _ExtentX in MsflxOrca is invalid.
+Line 20: The property name _ExtentY in MsflxOrca is invalid.
+Line 21: The property name _Version in MsflxOrca is invalid.
+Line 22: The property name Cols in MsflxOrca is invalid.
+Line 23: The property name FixedCols in MsflxOrca is invalid.
+Line 24: The property name BackColorSel in MsflxOrca is invalid.
+Line 25: The property name ForeColorSel in MsflxOrca is invalid.
+Line 26: The property name FocusRect in MsflxOrca is invalid.
+Line 27: The property name HighLight in MsflxOrca is invalid.
+Line 28: The property name SelectionMode in MsflxOrca is invalid.

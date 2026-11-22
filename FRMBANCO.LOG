@@ -1,0 +1,11 @@
+Line 18: Class MSFlexGridLib.MSFlexGrid of control MSFlexGrid1 was not a loaded control class.
+Line 24: The property name _ExtentX in MSFlexGrid1 is invalid.
+Line 25: The property name _ExtentY in MSFlexGrid1 is invalid.
+Line 26: The property name _Version in MSFlexGrid1 is invalid.
+Line 27: The property name Rows in MSFlexGrid1 is invalid.
+Line 28: The property name FixedCols in MSFlexGrid1 is invalid.
+Line 29: The property name FocusRect in MSFlexGrid1 is invalid.
+Line 30: The property name HighLight in MSFlexGrid1 is invalid.
+Line 31: The property name ScrollBars in MSFlexGrid1 is invalid.
+Line 32: The property name SelectionMode in MSFlexGrid1 is invalid.
+Line 33: The property name FormatString in MSFlexGrid1 is invalid.
