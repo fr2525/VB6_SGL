@@ -64,7 +64,7 @@ Begin VB.Form FrmVendas
       Begin VB.CommandButton cmdimprimir 
          Caption         =   "(F8) Imprime"
          Height          =   810
-         Left            =   60
+         Left            =   90
          Picture         =   "FrmVendas.frx":00FA
          Style           =   1  'Graphical
          TabIndex        =   11
@@ -75,7 +75,7 @@ Begin VB.Form FrmVendas
       Begin VB.CommandButton CmdSair 
          Caption         =   "Saida"
          Height          =   810
-         Left            =   2070
+         Left            =   2040
          Picture         =   "FrmVendas.frx":01FC
          Style           =   1  'Graphical
          TabIndex        =   13
@@ -464,6 +464,7 @@ Public item As String
 Private pnTotitem As Double
 Private pnTotped As Double
 
+
 Private Sub CboPrecos_Change()
    pnTotitem = CDbl(TxtQtde.text) * CDbl(CboPrecos.text)
    Call sutotal
@@ -479,6 +480,13 @@ Private Sub CboPrecos_LostFocus()
 End Sub
 
 Private Sub CboProdutos_LostFocus()
+   If Not Screen.ActiveControl Is Nothing Then
+      ' Compara o nome do controle ativo com o objeto desejado
+      If Screen.ActiveControl.Name = "CmdSair" Then
+         Call CmdSair_Click
+         Exit Sub
+      End If
+   End If
   Call Carrega_combo_precos
   'TxtPrecounit.Text = Format(IIf(pRsProduto!prevenda1 = 0, pRsProduto!prepromo, pRsProduto!prevenda1), "###,##0.00")
   
@@ -712,15 +720,12 @@ End Sub
 
 Private Sub CmdSair_Click()
    '--> Apaga o numero de venda não usados
-   gSql = "DELETE FROM tab_vendas WHERE tipovenda = 0 And codcli = 0 And codvend = 0 "
-   ConDb.Execute gSql
+   'gSql = "DELETE FROM tab_vendas WHERE tipovenda = 0 And codcli = 0 And codvend = 0 "
+   'ConDb.Execute gSql
    Unload Me
    'FrmListaOrc.Show vbModal
 End Sub
 
-Private Sub Command1_Click()
-
-End Sub
 
 Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
    If KeyCode = vbKeyReturn Then
@@ -925,7 +930,13 @@ End If
 End Sub
 
 Private Sub txtCodbar_LostFocus()
-   
+   If Not Screen.ActiveControl Is Nothing Then
+      ' Compara o nome do controle ativo com o objeto desejado
+      If Screen.ActiveControl.Name = "CmdSair" Then
+         Call CmdSair_Click
+         Exit Sub
+      End If
+   End If
    Dim prsCodbarra As Recordset
    gSql = "select codbar,codprod,descricao,prevenda1,prevenda2,prevenda3,prevenda4,prevenda5 "
    gSql = gSql & "FROM tab_produtos "
