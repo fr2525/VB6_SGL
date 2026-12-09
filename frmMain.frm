@@ -10,6 +10,48 @@ Begin VB.MDIForm frmMain
    Icon            =   "frmMain.frx":0000
    LinkTopic       =   "MDIForm1"
    WindowState     =   2  'Maximized
+   Begin ComctlLib.Toolbar Toolbar1 
+      Align           =   1  'Align Top
+      Height          =   900
+      Left            =   0
+      TabIndex        =   1
+      Top             =   0
+      Width           =   11055
+      _ExtentX        =   19500
+      _ExtentY        =   1588
+      ButtonWidth     =   1561
+      ButtonHeight    =   1429
+      Appearance      =   1
+      ImageList       =   "ImageList1"
+      _Version        =   327682
+      BeginProperty Buttons {0713E452-850A-101B-AFC0-4210102A8DA7} 
+         NumButtons      =   4
+         BeginProperty Button1 {0713F354-850A-101B-AFC0-4210102A8DA7} 
+            Caption         =   "Vendas"
+            Key             =   ""
+            Object.Tag             =   ""
+            ImageIndex      =   1
+         EndProperty
+         BeginProperty Button2 {0713F354-850A-101B-AFC0-4210102A8DA7} 
+            Caption         =   "Compras"
+            Key             =   ""
+            Object.Tag             =   ""
+            ImageIndex      =   2
+         EndProperty
+         BeginProperty Button3 {0713F354-850A-101B-AFC0-4210102A8DA7} 
+            Caption         =   "Relatórios"
+            Key             =   ""
+            Object.Tag             =   ""
+            ImageIndex      =   3
+         EndProperty
+         BeginProperty Button4 {0713F354-850A-101B-AFC0-4210102A8DA7} 
+            Caption         =   "Saída"
+            Key             =   ""
+            Object.Tag             =   ""
+            ImageIndex      =   4
+         EndProperty
+      EndProperty
+   End
    Begin ComctlLib.StatusBar StatusBar1 
       Align           =   2  'Align Bottom
       Height          =   255
@@ -61,7 +103,7 @@ Begin VB.MDIForm frmMain
       EndProperty
    End
    Begin VB.Menu MnArquivos 
-      Caption         =   "&Arquivos"
+      Caption         =   "C&adastros"
       Begin VB.Menu mnclientes 
          Caption         =   "&Clientes"
       End
@@ -92,14 +134,14 @@ Begin VB.MDIForm frmMain
    End
    Begin VB.Menu mnMovimenta 
       Caption         =   "Movimentações"
-      Begin VB.Menu mnvendas 
+      Begin VB.Menu mnVendas 
          Caption         =   "&Vendas"
-         Begin VB.Menu MnOrca 
-            Caption         =   "Orçamentos"
-         End
-         Begin VB.Menu mnPedBaixa 
-            Caption         =   "Pedidos Atendidos"
-         End
+      End
+      Begin VB.Menu MnOrca 
+         Caption         =   "Orçamentos"
+      End
+      Begin VB.Menu mnPedBaixa 
+         Caption         =   "Pedidos Atendidos"
       End
       Begin VB.Menu mnCancvenda 
          Caption         =   "Cancelar Vendas"
@@ -557,6 +599,10 @@ Private Sub mnuRVenPedido_Click()
    
 End Sub
 
+Private Sub mnVendas_Click()
+   FrmVendas.Show vbModal
+End Sub
+
 Private Sub MPedAtend_Click()
    FrmPCompaten.Show vbModal
 End Sub
@@ -614,16 +660,16 @@ End Sub
 
 
 Private Sub Toolbar1_ButtonClick(ByVal Button As ComctlLib.Button)
-'    Select Case Button.Key
-'    Case Is = "Vendas"
-'         mnvendas_Click
-'    Case Is = "Compras"
-'         'mnEntrada_click
-'    Case Is = "Relatorios"
-'         'mnRelato_click
-'    Case Is = "Saida"
-'         mnsaida_Click
-'    End Select
+    Select Case Button.Key
+    Case Is = "Vendas"
+         mnVendas_Click
+    Case Is = "Compras"
+         Mnentrada_Click
+    Case Is = "Relatorios"
+         mnRelato_click
+    Case Is = "Saida"
+         mnsaida_Click
+    End Select
     
 End Sub
 
