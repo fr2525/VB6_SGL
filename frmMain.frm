@@ -28,25 +28,25 @@ Begin VB.MDIForm frmMain
          NumButtons      =   4
          BeginProperty Button1 {0713F354-850A-101B-AFC0-4210102A8DA7} 
             Caption         =   "Vendas"
-            Key             =   ""
+            Key             =   "Vendas"
             Object.Tag             =   ""
             ImageIndex      =   1
          EndProperty
          BeginProperty Button2 {0713F354-850A-101B-AFC0-4210102A8DA7} 
             Caption         =   "Compras"
-            Key             =   ""
+            Key             =   "Compras"
             Object.Tag             =   ""
             ImageIndex      =   2
          EndProperty
          BeginProperty Button3 {0713F354-850A-101B-AFC0-4210102A8DA7} 
             Caption         =   "Relatórios"
-            Key             =   ""
+            Key             =   "Relatos"
             Object.Tag             =   ""
             ImageIndex      =   3
          EndProperty
          BeginProperty Button4 {0713F354-850A-101B-AFC0-4210102A8DA7} 
             Caption         =   "Saída"
-            Key             =   ""
+            Key             =   "Saida"
             Object.Tag             =   ""
             ImageIndex      =   4
          EndProperty
@@ -67,7 +67,6 @@ Begin VB.MDIForm frmMain
          NumPanels       =   1
          BeginProperty Panel1 {0713E89F-850A-101B-AFC0-4210102A8DA7} 
             TextSave        =   ""
-            Key             =   ""
             Object.Tag             =   ""
          EndProperty
       EndProperty
@@ -664,9 +663,9 @@ Private Sub Toolbar1_ButtonClick(ByVal Button As ComctlLib.Button)
     Case Is = "Vendas"
          mnVendas_Click
     Case Is = "Compras"
-         Mnentrada_Click
+         'Mnentrada_Click
     Case Is = "Relatorios"
-         mnRelato_click
+         'mnRelato_click
     Case Is = "Saida"
          mnsaida_Click
     End Select

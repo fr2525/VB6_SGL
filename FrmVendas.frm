@@ -738,7 +738,7 @@ Private Sub Form_Load()
   'Me.Top = 1150
   'Me.Height = 4140
   If gnSequencia = 0 Then
-     gSql = "SELECT MAX(VAL(NSU)) AS sequencia FROM tab_vendas "
+     gSql = "SELECT MAX(VAL(sequencia)) AS sequencia FROM tab_vendas "
      pRsSequencia.Open gSql, ConDb, adOpenKeyset
      If pRsSequencia.BOF And pRsSequencia.EOF Then
         gnSequencia = 1
@@ -749,8 +749,8 @@ Private Sub Form_Load()
            gnSequencia = Val(pRsSequencia!sequencia) + 1
         End If
      End If
-     gSql = "INSERT INTO tab_vendas (nsu,tipovenda,codcli,codvend ) VALUES ('"
-     gSql = gSql & Format(gnSequencia, "000000000") & "',0,0,0 ) "
+     gSql = "INSERT INTO tab_vendas (sequencia,tipovenda,codcli,codvend ) VALUES ("
+     gSql = gSql & gnSequencia & ",1,1,1 ) "
      ConDb.Execute gSql
      pRsSequencia.Close
      
@@ -929,7 +929,7 @@ Private Sub txtCodbar_LostFocus()
    Dim prsCodbarra As Recordset
    gSql = "select codbar,codprod,descricao,prevenda1,prevenda2,prevenda3,prevenda4,prevenda5 "
    gSql = gSql & "FROM tab_produtos "
-   gSql = gSql & " where codbar =  '" & txtCodbar.text & "'"
+   gSql = gSql & " where codbar =  " & txtCodbar.text
    prsCodbarra.Open gSql, ConDb, adOpenKeyset
    
    Carrega_combo_Produtos
@@ -1065,7 +1065,7 @@ Private Sub suCarregaOrcamento()
 End Sub
 Private Sub Abre_Le_rst_clientes()
  
-   gSql = "select codcli,nome "
+   gSql = "select codigo,nome "
    gSql = gSql & "FROM tab_clientes "
    gSql = gSql & " order by Nome "
    prsClientes.Open gSql, ConDb, adOpenKeyset
@@ -1082,7 +1082,7 @@ Private Sub Carrega_Grid_Clientes()
       .MoveFirst
       Do While Not .EOF
          CboClientes.AddItem (prsClientes!nome)
-         CboClientes.ItemData(CboClientes.NewIndex) = prsClientes!codcli
+         CboClientes.ItemData(CboClientes.NewIndex) = prsClientes!codigo
         .MoveNext
       Loop
   End With
