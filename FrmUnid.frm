@@ -25,7 +25,7 @@ Begin VB.Form FrmUnid
       _Version        =   393216
       Cols            =   3
       FixedCols       =   0
-      FormatString    =   $"Frmunid.frx":0000
+      FormatString    =   $"FrmUnid.frx":0000
    End
    Begin VB.TextBox TxtQtde 
       BeginProperty DataFormat 
@@ -55,7 +55,7 @@ Begin VB.Form FrmUnid
          Enabled         =   0   'False
          Height          =   540
          Left            =   2865
-         Picture         =   "Frmunid.frx":0060
+         Picture         =   "FrmUnid.frx":0060
          Style           =   1  'Graphical
          TabIndex        =   10
          Tag             =   "&Update"
@@ -66,7 +66,7 @@ Begin VB.Form FrmUnid
          Caption         =   "&Sair"
          Height          =   540
          Left            =   3555
-         Picture         =   "Frmunid.frx":015A
+         Picture         =   "FrmUnid.frx":015A
          Style           =   1  'Graphical
          TabIndex        =   9
          Tag             =   "&Update"
@@ -77,7 +77,7 @@ Begin VB.Form FrmUnid
          Caption         =   "&Incluir"
          Height          =   540
          Left            =   105
-         Picture         =   "Frmunid.frx":0254
+         Picture         =   "FrmUnid.frx":0254
          Style           =   1  'Graphical
          TabIndex        =   8
          Tag             =   "&Add"
@@ -88,7 +88,7 @@ Begin VB.Form FrmUnid
          Caption         =   "&Excluir"
          Height          =   540
          Left            =   1485
-         Picture         =   "Frmunid.frx":033E
+         Picture         =   "FrmUnid.frx":033E
          Style           =   1  'Graphical
          TabIndex        =   7
          Tag             =   "&Delete"
@@ -99,7 +99,7 @@ Begin VB.Form FrmUnid
          Caption         =   "&Editar"
          Height          =   540
          Left            =   795
-         Picture         =   "Frmunid.frx":04B0
+         Picture         =   "FrmUnid.frx":04B0
          Style           =   1  'Graphical
          TabIndex        =   6
          Tag             =   "&Refresh"
@@ -111,7 +111,7 @@ Begin VB.Form FrmUnid
          Enabled         =   0   'False
          Height          =   540
          Left            =   2190
-         Picture         =   "Frmunid.frx":0622
+         Picture         =   "FrmUnid.frx":0622
          Style           =   1  'Graphical
          TabIndex        =   5
          Tag             =   "&Update"
@@ -185,13 +185,13 @@ Private Sub Carrega_Grid()
   MSFlexGrid1.Row = 0
   
   MSFlexGrid1.Col = 0
-  MSFlexGrid1.Text = "Codigo"
+  MSFlexGrid1.text = "Codigo"
   MSFlexGrid1.ColWidth(0) = 600
   MSFlexGrid1.Col = 1
-  MSFlexGrid1.Text = "Descrição"
+  MSFlexGrid1.text = "Descrição"
   MSFlexGrid1.ColWidth(1) = 4000
   MSFlexGrid1.Col = 2
-  MSFlexGrid1.Text = "Qtdes. por Unidade"
+  MSFlexGrid1.text = "Qtdes. por Unidade"
   MSFlexGrid1.ColWidth(2) = 1200
   
   MSFlexGrid1.Row = 0
@@ -204,9 +204,9 @@ Private Sub Carrega_Grid()
       Do While Not .EOF
          MSFlexGrid1.Rows = MSFlexGrid1.Rows + 1
          MSFlexGrid1.Row = MSFlexGrid1.Rows - 1
-         MSFlexGrid1.Col = 0: MSFlexGrid1.Text = f_nulo(!uni_cod, "")
-         MSFlexGrid1.Col = 1: MSFlexGrid1.Text = f_nulo(!uni_desc, "")
-         MSFlexGrid1.Col = 2: MSFlexGrid1.Text = f_nulo(!uni_qtd, "")
+         MSFlexGrid1.Col = 0: MSFlexGrid1.text = f_nulo(!uni_cod, "")
+         MSFlexGrid1.Col = 1: MSFlexGrid1.text = f_nulo(!uni_des, "")
+         MSFlexGrid1.Col = 2: MSFlexGrid1.text = f_nulo(!uni_qtd, "")
          .MoveNext
        Loop
        MSFlexGrid1.FixedRows = 1
@@ -220,8 +220,8 @@ Private Sub Carrega_tela()
    limpa_tela Me
    'Carrega a tela com os dados do registro
    Me.Lblcodunid.Caption = gRs("uni_cod")
-   Me.TxtDescricao.Text = gRs("uni_desc")
-   Me.TxtQtde.Text = gRs("uni_qtd")
+   Me.TxtDescricao.text = gRs("uni_des")
+   Me.TxtQtde.text = gRs("uni_qtd")
    
 End Sub
 Private Sub cmdAdd_Click()
@@ -301,17 +301,15 @@ End Sub
 Private Sub cmdUpdate_Click()
    gRs.Close
    If lIncluir Then
-      gSql = "INSERT INTO tab_uni (uni_cod,uni_desc,Uni_qtd,operador,datatual) "
+      gSql = "INSERT INTO tab_uni (uni_cod,uni_des,Uni_qtd,operador,datatual) "
       gSql = gSql & "VALUES ('" & Me.Lblcodunid.Caption & "','"
-      gSql = gSql & Me.TxtDescricao.Text & "','" & Me.TxtQtde.Text & "','"
-      gSql = gSql & "'" & gOperador & "',Cdate('" & Date & "'))"
+      gSql = gSql & Me.TxtDescricao.text & "'," & f_nulo(Me.TxtQtde.text, 0) & ")"
       ConDb.Execute gSql
       lIncluir = False
       
    Else
-      gSql = "UPDATE tab_uni SET uni_des = '" & Me.TxtDescricao.Text & "',"
-      gSql = gSql & "uni_qtd = '" & Me.TxtQtde.Text & "',"
-      gSql = gSql & " operador = '" & gOperador & "', datatual = Cdate('" & Date & "')"
+      gSql = "UPDATE tab_uni SET uni_des = '" & Me.TxtDescricao.text & "',"
+      gSql = gSql & "uni_qtd = " & f_nulo(Me.TxtQtde.text, 0)
       gSql = gSql & " WHERE uni_cod = " & Val(Lblcodunid.Caption)
       ConDb.Execute gSql
             
@@ -342,10 +340,10 @@ Private Sub Form_Activate()
   Me.Lblcodunid.Caption = ""
   If gRs.BOF And gRs.EOF Then
       If MsgBox("Arquivo vazio. Incluir dados agora ?", vbYesNo, "Atenção ") = vbYes Then
-         gSql = "INSERT INTO tab_uni (uni_cod,uni_desc,uni_qtd,operador,datatual) "
-         gSql = gSql & "VALUES ('01','" & Me.TxtDescricao.Text & "','"
-         gSql = gSql & Me.TxtQtde.Text & "',"
-         gSql = gSql & "'" & gOperador & "'," & Date & " )"
+         gSql = "INSERT INTO tab_uni (uni_des,uni_qtd) "
+         gSql = gSql & "VALUES ('" & Me.TxtDescricao.text & "',"
+         gSql = gSql & f_nulo(Me.TxtQtde.text, 0) & ")"
+         
          ConDb.Execute gSql
          gRs.Close
          Abre_Le_rst
@@ -372,7 +370,7 @@ Private Sub Form_Activate()
 End Sub
 
 Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
-  If KeyCode = vbKeyReturn Then SendKeys "{TAB}"
+  If KeyCode = vbKeyReturn Then Sendkeys "{TAB}"
      
 End Sub
 
@@ -413,9 +411,9 @@ Dim oldrow As Long
     
     .Row = oldrow
     
-    .Col = 0:   Lblcodunid.Caption = .Text: .CellBackColor = vbYellow
-    .Col = 1:   TxtDescricao.Text = .Text: .CellBackColor = vbYellow
-    .Col = 2:   TxtQtde.Text = .Text: .CellBackColor = vbYellow
+    .Col = 0:   Lblcodunid.Caption = .text: .CellBackColor = vbYellow
+    .Col = 1:   TxtDescricao.text = .text: .CellBackColor = vbYellow
+    .Col = 2:   TxtQtde.text = .text: .CellBackColor = vbYellow
     .TopRow = .Row
    
 End With

@@ -426,7 +426,7 @@ Private Sub cmdUpdate_Click()
    gRs.Close
    If lIncluir Then
       gSql = "SELECT cnpj from tab_fornece "
-      gSql = gSql & " WHERE cnpj1 = '" & Me.MskCNPJ.Text & "'"
+      gSql = gSql & " WHERE cnpj1 = '" & Me.MskCNPJ.text & "'"
       pRsFornec.Open gSql, ConDb, adOpenKeyset
       If pRsFornec.BOF And pRsFornec.EOF Then
       Else
@@ -436,36 +436,36 @@ Private Sub cmdUpdate_Click()
       pRsFornec.Close
 
       gSql = "INSERT INTO tab_fornece (Nome,endereco,bairro,cidade,estado,"
-      gSql = gSql & "CEP,telefone,fax,contato, cnpj1,insc_est,observacao,operador, datatual"
+      gSql = gSql & "CEP,telefone,celular,contato, cnpj1,insc_est,observacao,operador, datatual"
       gSql = gSql & ") "
-      gSql = gSql & "VALUES ('" & Me.TxtNome.Text & "','"
-      gSql = gSql & Me.TxtEndereco.Text & "','"
-      gSql = gSql & Me.TxtBairro.Text & "','"
-      gSql = gSql & Me.TxtCidade.Text & "','"
-      gSql = gSql & Me.TxtUf.Text & "','"
-      gSql = gSql & Me.Txtcep.Text & "','"
-      gSql = gSql & Me.TxtTelefone.Text & "','"
-      gSql = gSql & Me.TxtCelular.Text & "','"
-      gSql = gSql & Me.TxtContato.Text & "','"
-      gSql = gSql & Me.MskCNPJ.Text & "','"
-      gSql = gSql & Me.TxtInsc_est.Text & "','"
-      gSql = gSql & Me.TxtObserv.Text & "',"
+      gSql = gSql & "VALUES ('" & Me.TxtNome.text & "','"
+      gSql = gSql & Me.TxtEndereco.text & "','"
+      gSql = gSql & Me.TxtBairro.text & "','"
+      gSql = gSql & Me.TxtCidade.text & "','"
+      gSql = gSql & Me.TxtUf.text & "','"
+      gSql = gSql & Me.Txtcep.text & "','"
+      gSql = gSql & Me.TxtTelefone.text & "','"
+      gSql = gSql & Me.TxtCelular.text & "','"
+      gSql = gSql & Me.TxtContato.text & "','"
+      gSql = gSql & Me.MskCNPJ.text & "','"
+      gSql = gSql & Me.TxtInsc_est.text & "','"
+      gSql = gSql & Me.TxtObserv.text & "',"
       gSql = gSql & ",'" & gOperador & "',Cdate('" & Date & "') )"
       ConDb.Execute gSql
       lIncluir = False
    Else
-      gSql = "UPDATE tab_fornece SET Nome = '" & Me.TxtNome.Text & "',"
-      gSql = gSql & "endereco = '" & Me.TxtEndereco.Text & "',"
-      gSql = gSql & "bairro = '" & Me.TxtBairro.Text & "',"
-      gSql = gSql & "cidade = '" & Me.TxtCidade.Text & "',"
-      gSql = gSql & "estado = '" & Me.TxtUf.Text & "',"
-      gSql = gSql & "CEP = '" & Me.Txtcep.Text & "',"
-      gSql = gSql & "Telefone = '" & Me.TxtTelefone.Text & "',"
-      gSql = gSql & "Fax = '" & Me.TxtCelular.Text & "',"
-      gSql = gSql & "contato = '" & Me.TxtContato.Text & "',"
-      gSql = gSql & "CNPJ = '" & Me.MskCNPJ.Text & "',"
-      gSql = gSql & "Insc_est = '" & Me.TxtInsc_est.Text & "',"
-      gSql = gSql & "Observacao = '" & Me.TxtObserv.Text & "'"
+      gSql = "UPDATE tab_fornece SET Nome = '" & Me.TxtNome.text & "',"
+      gSql = gSql & "endereco = '" & Me.TxtEndereco.text & "',"
+      gSql = gSql & "bairro = '" & Me.TxtBairro.text & "',"
+      gSql = gSql & "cidade = '" & Me.TxtCidade.text & "',"
+      gSql = gSql & "estado = '" & Me.TxtUf.text & "',"
+      gSql = gSql & "CEP = '" & Me.Txtcep.text & "',"
+      gSql = gSql & "Telefone = '" & Me.TxtTelefone.text & "',"
+      gSql = gSql & "celular = '" & Me.TxtCelular.text & "',"
+      gSql = gSql & "contato = '" & Me.TxtContato.text & "',"
+      gSql = gSql & "CNPJ = '" & Me.MskCNPJ.text & "',"
+      gSql = gSql & "Insc_est = '" & Me.TxtInsc_est.text & "',"
+      gSql = gSql & "Observacao = '" & f_nulo(Me.TxtObserv.text, " ") & "'"
       gSql = gSql & " ,operador = '" & gOperador & "', datatual = cDate('" & Date & "')"
       gSql = gSql & " WHERE codfor = " & Me.LblCodfor.Caption
       ConDb.Execute gSql
@@ -488,7 +488,7 @@ Private Sub cmdUpdate_Click()
      
 End Sub
 Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
-  If KeyCode = vbKeyReturn Then SendKeys "{TAB}"
+  If KeyCode = vbKeyReturn Then Sendkeys "{TAB}"
 End Sub
 
 Private Sub Form_Load()
@@ -560,19 +560,19 @@ Private Sub MSFlexGrid1_Click()
     
     .Row = oldrow
     
-    .Col = 0:   LblCodfor.Caption = .Text: .CellBackColor = vbYellow
-    .Col = 1:   TxtNome.Text = .Text: .CellBackColor = vbYellow
-    .Col = 2:   MskCNPJ.Text = .Text: .CellBackColor = vbYellow
-    .Col = 3:   TxtEndereco.Text = .Text: .CellBackColor = vbYellow
-    .Col = 4:   TxtBairro.Text = .Text: .CellBackColor = vbYellow
-    .Col = 5:   TxtCidade.Text = .Text: .CellBackColor = vbYellow
-    .Col = 6:   TxtUf.Text = .Text: .CellBackColor = vbYellow
-    .Col = 7:   Txtcep.Text = .Text: .CellBackColor = vbYellow
-    .Col = 8:   TxtTelefone.Text = .Text: .CellBackColor = vbYellow
-    .Col = 9:   TxtCelular.Text = .Text: .CellBackColor = vbYellow
-    .Col = 10:  TxtContato.Text = .Text: .CellBackColor = vbYellow
-    .Col = 11:  TxtInsc_est.Text = .Text: .CellBackColor = vbYellow
-    .Col = 12:  TxtObserv.Text = .Text: .CellBackColor = vbYellow
+    .Col = 0:   LblCodfor.Caption = .text: .CellBackColor = vbYellow
+    .Col = 1:   TxtNome.text = .text: .CellBackColor = vbYellow
+    .Col = 2:   MskCNPJ.text = .text: .CellBackColor = vbYellow
+    .Col = 3:   TxtEndereco.text = .text: .CellBackColor = vbYellow
+    .Col = 4:   TxtBairro.text = .text: .CellBackColor = vbYellow
+    .Col = 5:   TxtCidade.text = .text: .CellBackColor = vbYellow
+    .Col = 6:   TxtUf.text = .text: .CellBackColor = vbYellow
+    .Col = 7:   Txtcep.text = .text: .CellBackColor = vbYellow
+    .Col = 8:   TxtTelefone.text = .text: .CellBackColor = vbYellow
+    .Col = 9:   TxtCelular.text = .text: .CellBackColor = vbYellow
+    .Col = 10:  TxtContato.text = .text: .CellBackColor = vbYellow
+    .Col = 11:  TxtInsc_est.text = .text: .CellBackColor = vbYellow
+    .Col = 12:  TxtObserv.text = .text: .CellBackColor = vbYellow
     .TopRow = .Row
     
     
@@ -587,18 +587,18 @@ Private Sub Carrega_tela()
    limpa_tela Me
    'Carrega a tela com os dados do registro
    Me.LblCodfor.Caption = gRs("codfor")
-   Me.TxtNome.Text = "" & gRs("Nome")
-   Me.TxtEndereco.Text = "" & gRs("endereco")
-   Me.TxtBairro.Text = "" & gRs("bairro").Value
-   Me.TxtCidade.Text = "" & gRs("Cidade")
-   Me.TxtUf.Text = gRs("estado")
-   Me.Txtcep.Text = gRs("cep")
-   Me.TxtTelefone.Text = "" & gRs("Telefone")
-   Me.TxtCelular.Text = "" & gRs("Fax")
-   Me.TxtContato.Text = "" & gRs("Contato")
-   Me.MskCNPJ.Text = "" & gRs("cnpj")
-   Me.TxtInsc_est.Text = "" & gRs("Insc_est")
-   Me.TxtObserv.Text = "" & gRs("Observacao")
+   Me.TxtNome.text = "" & gRs("Nome")
+   Me.TxtEndereco.text = "" & gRs("endereco")
+   Me.TxtBairro.text = "" & gRs("bairro").Value
+   Me.TxtCidade.text = "" & gRs("Cidade")
+   Me.TxtUf.text = gRs("estado")
+   Me.Txtcep.text = gRs("cep")
+   Me.TxtTelefone.text = "" & gRs("Telefone")
+   Me.TxtCelular.text = "" & gRs("celular")
+   Me.TxtContato.text = "" & gRs("Contato")
+   Me.MskCNPJ.text = "" & gRs("cnpj")
+   Me.TxtInsc_est.text = "" & gRs("Insc_est")
+   Me.TxtObserv.text = "" & gRs("Observacao")
    
 End Sub
 
@@ -615,19 +615,19 @@ Private Sub Carrega_Grid()
       Do While Not .EOF
          MSFlexGrid1.Rows = MSFlexGrid1.Rows + 1
          MSFlexGrid1.Row = MSFlexGrid1.Rows - 1
-         MSFlexGrid1.Col = 0:  MSFlexGrid1.Text = f_nulo(!codfor, "")
-         MSFlexGrid1.Col = 1:  MSFlexGrid1.Text = f_nulo(!nome, "")
-         MSFlexGrid1.Col = 2:  MSFlexGrid1.Text = f_nulo(!CNPJ, "")
-         MSFlexGrid1.Col = 3:  MSFlexGrid1.Text = f_nulo(!endereco, "")
-         MSFlexGrid1.Col = 4:  MSFlexGrid1.Text = f_nulo(!bairro, "")
-         MSFlexGrid1.Col = 5:  MSFlexGrid1.Text = f_nulo(!Cidade, "")
-         MSFlexGrid1.Col = 6:  MSFlexGrid1.Text = f_nulo(!estado, "")
-         MSFlexGrid1.Col = 7:  MSFlexGrid1.Text = f_nulo(!cep, "")
-         MSFlexGrid1.Col = 8:  MSFlexGrid1.Text = f_nulo(!Telefone, "")
-         MSFlexGrid1.Col = 9:  MSFlexGrid1.Text = f_nulo(!Fax, "")
-         MSFlexGrid1.Col = 10: MSFlexGrid1.Text = f_nulo(!contato, "")
-         MSFlexGrid1.Col = 11: MSFlexGrid1.Text = f_nulo(!insc_est, "")
-         MSFlexGrid1.Col = 12: MSFlexGrid1.Text = f_nulo(!Observacao, "")
+         MSFlexGrid1.Col = 0:  MSFlexGrid1.text = f_nulo(!codfor, "")
+         MSFlexGrid1.Col = 1:  MSFlexGrid1.text = f_nulo(!nome, "")
+         MSFlexGrid1.Col = 2:  MSFlexGrid1.text = f_nulo(!CNPJ, "")
+         MSFlexGrid1.Col = 3:  MSFlexGrid1.text = f_nulo(!endereco, "")
+         MSFlexGrid1.Col = 4:  MSFlexGrid1.text = f_nulo(!bairro, "")
+         MSFlexGrid1.Col = 5:  MSFlexGrid1.text = f_nulo(!Cidade, "")
+         MSFlexGrid1.Col = 6:  MSFlexGrid1.text = f_nulo(!estado, "")
+         MSFlexGrid1.Col = 7:  MSFlexGrid1.text = f_nulo(!cep, "")
+         MSFlexGrid1.Col = 8:  MSFlexGrid1.text = f_nulo(!Telefone, "")
+         MSFlexGrid1.Col = 9:  MSFlexGrid1.text = f_nulo(!celular, "")
+         MSFlexGrid1.Col = 10: MSFlexGrid1.text = f_nulo(!contato, "")
+         MSFlexGrid1.Col = 11: MSFlexGrid1.text = f_nulo(!insc_est, "")
+         MSFlexGrid1.Col = 12: MSFlexGrid1.text = f_nulo(!Observacao, "")
          .MoveNext
          
       Loop
@@ -648,11 +648,11 @@ If KeyAscii = 13 Or KeyAscii = 9 Then KeyAscii = 0
 End Sub
 
 Private Sub MskCNPJ_LostFocus()
-   If Len(MskCNPJ.Text) > 0 Then
-      Select Case Len(MskCNPJ.Text)
+   If Len(MskCNPJ.text) > 0 Then
+      Select Case Len(MskCNPJ.text)
        Case Is = 11
          MskCNPJ.Mask = "###.###.###-##"
-         If Not calculacpf(MskCNPJ.Text) Then
+         If Not calculacpf(MskCNPJ.text) Then
             MsgBox "CPF com DV incorreto !!!"
             MskCNPJ = ""
             MskCNPJ.Mask = "##############"
@@ -660,7 +660,7 @@ Private Sub MskCNPJ_LostFocus()
          End If
        Case Is = 14
          MskCNPJ.Mask = "##.###.###/####-##"
-         If Not ValidaCGC(MskCNPJ.Text) Then
+         If Not ValidaCGC(MskCNPJ.text) Then
             MsgBox "CGC com DV incorreto !!! "
             MskCNPJ = ""
             MskCNPJ.Mask = "##############"

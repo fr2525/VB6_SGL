@@ -1,5 +1,5 @@
 VERSION 5.00
-Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "MSFLXGRD.OCX"
+Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "msflxgrd.ocx"
 Begin VB.Form FrmVendas 
    Caption         =   "Vendas - <ESC> Sai "
    ClientHeight    =   6585
@@ -10,11 +10,37 @@ Begin VB.Form FrmVendas
    LinkTopic       =   "Form1"
    ScaleHeight     =   6585
    ScaleWidth      =   10800
+   Begin VB.TextBox txtCodbar 
+      BeginProperty DataFormat 
+         Type            =   1
+         Format          =   "0"
+         HaveTrueFalseNull=   0
+         FirstDayOfWeek  =   0
+         FirstWeekOfYear =   0
+         LCID            =   1046
+         SubFormatType   =   1
+      EndProperty
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   375
+      Left            =   1830
+      MaxLength       =   13
+      TabIndex        =   0
+      Top             =   180
+      Width           =   1935
+   End
    Begin VB.ComboBox CboTipovenda 
       Height          =   315
       Left            =   405
       Style           =   2  'Dropdown List
-      TabIndex        =   7
+      TabIndex        =   8
       Top             =   4830
       Width           =   4365
    End
@@ -24,7 +50,7 @@ Begin VB.Form FrmVendas
       Left            =   9930
       Picture         =   "FrmVendas.frx":0000
       Style           =   1  'Graphical
-      TabIndex        =   4
+      TabIndex        =   6
       ToolTipText     =   "Excluir Item"
       Top             =   810
       Width           =   465
@@ -32,7 +58,7 @@ Begin VB.Form FrmVendas
    Begin VB.Frame Frame2 
       Height          =   1035
       Left            =   7545
-      TabIndex        =   24
+      TabIndex        =   25
       Top             =   5295
       Width           =   2970
       Begin VB.CommandButton cmdimprimir 
@@ -41,7 +67,7 @@ Begin VB.Form FrmVendas
          Left            =   60
          Picture         =   "FrmVendas.frx":00FA
          Style           =   1  'Graphical
-         TabIndex        =   10
+         TabIndex        =   11
          ToolTipText     =   "Imprime o orçamento"
          Top             =   165
          Width           =   825
@@ -52,7 +78,7 @@ Begin VB.Form FrmVendas
          Left            =   2070
          Picture         =   "FrmVendas.frx":01FC
          Style           =   1  'Graphical
-         TabIndex        =   12
+         TabIndex        =   13
          ToolTipText     =   "Sai "
          Top             =   165
          Width           =   825
@@ -63,7 +89,7 @@ Begin VB.Form FrmVendas
          Left            =   1035
          Picture         =   "FrmVendas.frx":02F6
          Style           =   1  'Graphical
-         TabIndex        =   11
+         TabIndex        =   12
          ToolTipText     =   "Finaliza os produtos"
          Top             =   165
          Width           =   870
@@ -73,7 +99,7 @@ Begin VB.Form FrmVendas
       Caption         =   "Itens"
       Height          =   2040
       Left            =   8550
-      TabIndex        =   23
+      TabIndex        =   24
       Top             =   1725
       Width           =   1320
       Begin VB.CommandButton CmdExcluir 
@@ -83,7 +109,7 @@ Begin VB.Form FrmVendas
          Left            =   75
          Picture         =   "FrmVendas.frx":03F0
          Style           =   1  'Graphical
-         TabIndex        =   6
+         TabIndex        =   7
          ToolTipText     =   "Excluir Item"
          Top             =   1110
          Width           =   1170
@@ -103,7 +129,7 @@ Begin VB.Form FrmVendas
    Begin VB.ComboBox CboClientes 
       Height          =   315
       Left            =   5400
-      TabIndex        =   9
+      TabIndex        =   10
       Top             =   4815
       Width           =   5160
    End
@@ -118,11 +144,11 @@ Begin VB.Form FrmVendas
          Strikethrough   =   0   'False
       EndProperty
       Height          =   360
-      Left            =   1830
+      Left            =   4530
       Style           =   2  'Dropdown List
-      TabIndex        =   0
-      Top             =   165
-      Width           =   7695
+      TabIndex        =   1
+      Top             =   195
+      Width           =   5805
    End
    Begin VB.TextBox TxtSelecionado 
       Alignment       =   1  'Right Justify
@@ -148,7 +174,7 @@ Begin VB.Form FrmVendas
       ForeColor       =   &H000040C0&
       Height          =   360
       Left            =   5685
-      TabIndex        =   2
+      TabIndex        =   3
       Text            =   "0,00"
       Top             =   840
       Width           =   1350
@@ -166,14 +192,14 @@ Begin VB.Form FrmVendas
       Height          =   360
       Left            =   1800
       Style           =   2  'Dropdown List
-      TabIndex        =   1
+      TabIndex        =   2
       Top             =   840
       Width           =   1995
    End
    Begin MSFlexGridLib.MSFlexGrid MsflexgridItens 
       Height          =   2595
       Left            =   360
-      TabIndex        =   14
+      TabIndex        =   15
       Top             =   1530
       Width           =   7680
       _ExtentX        =   13547
@@ -197,7 +223,7 @@ Begin VB.Form FrmVendas
       EndProperty
       Height          =   360
       Left            =   8745
-      TabIndex        =   3
+      TabIndex        =   4
       Text            =   "1"
       Top             =   840
       Width           =   840
@@ -217,7 +243,7 @@ Begin VB.Form FrmVendas
       ForeColor       =   &H00FF0000&
       Height          =   285
       Left            =   435
-      TabIndex        =   25
+      TabIndex        =   26
       Top             =   4470
       Width           =   1980
    End
@@ -237,7 +263,7 @@ Begin VB.Form FrmVendas
       ForeColor       =   &H00FF0000&
       Height          =   240
       Left            =   5415
-      TabIndex        =   22
+      TabIndex        =   23
       Top             =   4515
       Width           =   795
    End
@@ -256,7 +282,7 @@ Begin VB.Form FrmVendas
       ForeColor       =   &H00FF0000&
       Height          =   240
       Left            =   735
-      TabIndex        =   21
+      TabIndex        =   22
       Top             =   225
       Width           =   885
    End
@@ -274,7 +300,7 @@ Begin VB.Form FrmVendas
       ForeColor       =   &H00C000C0&
       Height          =   270
       Left            =   1860
-      TabIndex        =   20
+      TabIndex        =   21
       Top             =   5880
       Width           =   1065
    End
@@ -292,7 +318,7 @@ Begin VB.Form FrmVendas
       ForeColor       =   &H00FF0000&
       Height          =   270
       Left            =   390
-      TabIndex        =   19
+      TabIndex        =   20
       Top             =   5880
       Width           =   1290
    End
@@ -300,7 +326,7 @@ Begin VB.Form FrmVendas
       Caption         =   "Label1"
       Height          =   30
       Left            =   630
-      TabIndex        =   18
+      TabIndex        =   19
       Top             =   930
       Width           =   15
    End
@@ -319,7 +345,7 @@ Begin VB.Form FrmVendas
       ForeColor       =   &H00004080&
       Height          =   240
       Left            =   4200
-      TabIndex        =   17
+      TabIndex        =   18
       Top             =   885
       Width           =   1335
    End
@@ -338,7 +364,7 @@ Begin VB.Form FrmVendas
       ForeColor       =   &H00004000&
       Height          =   315
       Left            =   6150
-      TabIndex        =   16
+      TabIndex        =   17
       Top             =   4155
       Width           =   1830
    End
@@ -357,7 +383,7 @@ Begin VB.Form FrmVendas
       ForeColor       =   &H00004000&
       Height          =   300
       Left            =   4125
-      TabIndex        =   15
+      TabIndex        =   16
       Top             =   4155
       Width           =   1965
    End
@@ -375,7 +401,7 @@ Begin VB.Form FrmVendas
       ForeColor       =   &H00FF0000&
       Height          =   300
       Left            =   165
-      TabIndex        =   13
+      TabIndex        =   14
       Top             =   840
       Width           =   1575
    End
@@ -393,7 +419,7 @@ Begin VB.Form FrmVendas
       ForeColor       =   &H00FF0000&
       Height          =   270
       Left            =   7395
-      TabIndex        =   8
+      TabIndex        =   9
       Top             =   885
       Width           =   1365
    End
@@ -439,16 +465,16 @@ Private pnTotitem As Double
 Private pnTotped As Double
 
 Private Sub CboPrecos_Change()
-   pnTotitem = CDbl(TxtQtde.Text) * CDbl(CboPrecos.Text)
+   pnTotitem = CDbl(TxtQtde.text) * CDbl(CboPrecos.text)
    Call sutotal
    Me.TxtSelecionado.Enabled = True
-   Me.TxtSelecionado.Text = Format(CboPrecos.Text, "###,##0.00")
+   Me.TxtSelecionado.text = Format(CboPrecos.text, "###,##0.00")
    Me.TxtSelecionado.SetFocus
 End Sub
 
 Private Sub CboPrecos_LostFocus()
  Me.TxtSelecionado.Enabled = True
- Me.TxtSelecionado.Text = CboPrecos.Text
+ Me.TxtSelecionado.text = CboPrecos.text
  Me.TxtSelecionado.SetFocus
 End Sub
 
@@ -493,14 +519,14 @@ Private Sub CmdAddItem_Click()
    
    Call suPegaUnidade
 
-   pnQtdeA = Round(Val(TxtQtde.Text) / pnUnidade, 0)
-   pnQtdeP = Round(Val(TxtQtde.Text) / pnUnidade, 0) * pnUnidade
+   pnQtdeA = Round(Val(TxtQtde.text) / pnUnidade, 0)
+   pnQtdeP = Round(Val(TxtQtde.text) / pnUnidade, 0) * pnUnidade
 
-   pnTotitem = CDbl(pnQtdeP) * CDbl(Me.TxtSelecionado.Text)
+   pnTotitem = CDbl(pnQtdeP) * CDbl(Me.TxtSelecionado.text)
    
-   MsflexgridItens.AddItem Format(CboProdutos.ItemData(CboProdutos.ListIndex), "000000") & vbTab _
-                         & CboProdutos.Text & vbTab _
-                         & pnQtdeP & vbTab & pnQtdeA & vbTab & Me.TxtSelecionado.Text & _
+   MSFlexGridItens.AddItem Format(CboProdutos.ItemData(CboProdutos.ListIndex), "000000") & vbTab _
+                         & CboProdutos.text & vbTab _
+                         & pnQtdeP & vbTab & pnQtdeA & vbTab & Me.TxtSelecionado.text & _
                            vbTab & Format(pnTotitem, "###,##0.00")
    Call sutotal
    TxtQtde.Enabled = False
@@ -511,17 +537,17 @@ Private Sub CmdAddItem_Click()
 End Sub
 
 Private Sub CmdAlterar_Click()
-  With MsflexgridItens
+  With MSFlexGridItens
      .Col = 0
      For i = 0 To CboProdutos.ListCount - 1
-         If CboProdutos.ItemData(i) = .Text Then
+         If CboProdutos.ItemData(i) = .text Then
             CboProdutos.ListIndex = i
             Exit For
          End If
      Next
      'Me.Txtreferencia = .Text
      .Col = 2
-     Me.TxtQtde = .Text
+     Me.TxtQtde = .text
      .Col = 3
      'Me.CboPrecos.Text = .Text
      'MsflexgridItens.Enabled = True
@@ -537,12 +563,12 @@ Private Sub CmdAlterar_Click()
 End Sub
 
 Private Sub CmdExcluir_Click()
-  MsflexgridItens.Enabled = True
-  If MsflexgridItens.Rows <= 2 Then
+  MSFlexGridItens.Enabled = True
+  If MSFlexGridItens.Rows <= 2 Then
      'MSFlexGridItens.Clear
-     MsflexgridItens.Rows = 1
+     MSFlexGridItens.Rows = 1
   Else
-     MsflexgridItens.RemoveItem MsflexgridItens.RowSel
+     MSFlexGridItens.RemoveItem MSFlexGridItens.RowSel
   End If
   Call sutotal
   CboProdutos.SetFocus
@@ -567,17 +593,17 @@ End Sub
 
 Private Sub cmdfimprod_Click()
 Dim resposta
-  If MsflexgridItens.Row = 0 Then
+  If MSFlexGridItens.Row = 0 Then
      MsgBox "Não digitou nenhum produto", vbOKOnly, "Atenção"
      CboProdutos.SetFocus
      Exit Sub
   End If
     
-  With MsflexgridItens
+  With MSFlexGridItens
      For i = 1 To .Rows - 1
         .Col = 0
         gSql = "SELECT descricao,estatual FROM tab_produtos "
-        gSql = gSql & "Where codprod = '" & .Text & "'"
+        gSql = gSql & "Where codprod = '" & .text & "'"
         pRsProd.Open gSql, ConDb, adOpenKeyset
         .Col = 2
         
@@ -667,7 +693,7 @@ End Sub
 
 Private Sub cmdimprimir_Click()
 Dim resposta
-  If MsflexgridItens.Row = 0 Then
+  If MSFlexGridItens.Row = 0 Then
      MsgBox "Não digitou nenhum produto", vbOKOnly, "Atenção"
      CboProdutos.SetFocus
      Exit Sub
@@ -698,7 +724,7 @@ End Sub
 
 Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
    If KeyCode = vbKeyReturn Then
-      SendKeys "{TAB}"
+      Sendkeys "{TAB}"
       KeyAscii = 0
    End If
    
@@ -733,7 +759,7 @@ Private Sub Form_Load()
      
      Call Abre_Le_rst_Produtos
      CboProdutos.ListIndex = 0
-     TxtQtde.Text = 1
+     TxtQtde.text = 1
      
      Call Abre_Le_rst_tipovend
      CboTipovenda.ListIndex = 0
@@ -743,7 +769,7 @@ Private Sub Form_Load()
      Call sutotal
   End If
      
-  Me.LblNumero.Caption = Format(gnSequencia, "#####0")
+  Me.lblNumero.Caption = Format(gnSequencia, "#####0")
       
  ' MSFlexGridItens.Cols = 5
  ' MSFlexGridItens.Rows = 1
@@ -818,15 +844,15 @@ Private Sub MsflexgridItens_Click()
   '   MsflexgridItens.Sort = flexSortStringAscending
   'End If
  
-  If MsflexgridItens.Rows = 1 Then
+  If MSFlexGridItens.Rows = 1 Then
      Exit Sub
   End If
   
-  oldrow = MsflexgridItens.Row
+  oldrow = MSFlexGridItens.Row
   
-  MsflexgridItens.Row = 0
+  MSFlexGridItens.Row = 0
   
-  With MsflexgridItens
+  With MSFlexGridItens
     .Redraw = False
     Do While True
        .Row = .Row + 1
@@ -841,7 +867,7 @@ Private Sub MsflexgridItens_Click()
     
     .Row = oldrow
     
-    PintaGrid MsflexgridItens
+    PintaGrid MSFlexGridItens
     '.Col = 0:   .CellBackColor = vbYellow
     '.Col = 1:   .CellBackColor = vbYellow
     '.Col = 2:   .CellBackColor = vbYellow
@@ -864,7 +890,7 @@ End Sub
 Private Sub MskDtaPara_GotFocus()
  With MskDtaPara
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -879,12 +905,12 @@ End Sub
 Private Sub TxtNumCheque_GotFocus()
  With TxtNumCheque
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 End Sub
 
 Private Sub TxtNumCheque_Validate(Cancel As Boolean)
-If Len(TxtNumCheque.Text) = 0 Then
+If Len(TxtNumCheque.text) = 0 Then
       resposta = MsgBox("Já digitou todos os cheques ?", vbYesNo, "Atenção " & gOperador)
       If resposta - vbYes Then
          Cancel = False
@@ -898,12 +924,26 @@ End If
    
 End Sub
 
+Private Sub txtCodbar_LostFocus()
+   
+   Dim prsCodbarra As Recordset
+   gSql = "select codbar,codprod,descricao,prevenda1,prevenda2,prevenda3,prevenda4,prevenda5 "
+   gSql = gSql & "FROM tab_produtos "
+   gSql = gSql & " where codbar =  '" & txtCodbar.text & "'"
+   prsCodbarra.Open gSql, ConDb, adOpenKeyset
+   
+   Carrega_combo_Produtos
+   prsCodbarra.Close
+   Call CmdAddItem_Click
+   ' pcCodprod = Format(CboProdutos.ItemData(CboProdutos.ListIndex), "000000")
+End Sub
+
 Private Sub TxtQtde_GotFocus()
     With TxtQtde
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
-   If Len(Me.CboProdutos.Text) = 0 Then
+   If Len(Me.CboProdutos.text) = 0 Then
       MsgBox "Não escolheu produto", vbOK, "Atencao" & gOperador
       Me.CboProdutos.SetFocus
       Exit Sub
@@ -925,16 +965,16 @@ Private Sub suAtualizaOrcamento()
   ConDb.Execute gSql
      
   '*---> E grava os atuais
-  With MsflexgridItens
+  With MSFlexGridItens
      For i = 1 To .Rows - 1
         .Col = 0
-        pcCodprod = .Text
+        pcCodprod = .text
         .Col = 2
-        pnQtdeP = Val(.Text)
+        pnQtdeP = Val(.text)
         .Col = 3
-        pnQtdeA = Val(.Text)
+        pnQtdeA = Val(.text)
         .Col = 4
-        pnPreco = CDbl(.Text)
+        pnPreco = CDbl(.text)
         gSql = "select precocusto from tab_produtos where codprod = '" & pcCodprod & "'"
         prsCusto.Open gSql, ConDb
         pnCusto = IIf(IsNull(prsCusto!precocusto), 0, prsCusto!precocusto)
@@ -974,7 +1014,7 @@ Private Sub suCarregaOrcamento()
    
    Call Abre_Le_rst_Produtos
    CboProdutos.ListIndex = 0
-   TxtQtde.Text = 1
+   TxtQtde.text = 1
    
    gSql = "select tab_itemvenda.codprod,tab_produtos.descricao,qtdep,precounit, qtdep * precounit as totalitem from tab_itemvenda,tab_produtos "
    gSql = gSql & " WHERE nsu = '" & Format(Str(gnSequencia), "000000000") & "'"
@@ -986,35 +1026,35 @@ Private Sub suCarregaOrcamento()
    End If
       
 
-  MsflexgridItens.Row = 0
-  MsflexgridItens.FontWidth = 1
+  MSFlexGridItens.Row = 0
+  MSFlexGridItens.FontWidth = 1
   
   With gRs
       '.MoveLast
       'nItem = .RecordCount
       .MoveFirst
-      MsflexgridItens.Rows = 1
+      MSFlexGridItens.Rows = 1
       i = 0
       Do While Not .EOF
         
         pcCodprod = Format(!codprod, "000000")
         Call suPegaUnidade
-        pnQtdeA = Round(Val(TxtQtde.Text) / pnUnidade, 0)
-        pnQtdeP = Round(Val(TxtQtde.Text) / pnUnidade, 0) * pnUnidade
+        pnQtdeA = Round(Val(TxtQtde.text) / pnUnidade, 0)
+        pnQtdeP = Round(Val(TxtQtde.text) / pnUnidade, 0) * pnUnidade
         
-        MsflexgridItens.Rows = MsflexgridItens.Rows + 1
-        MsflexgridItens.Row = MsflexgridItens.Rows - 1
-        MsflexgridItens.Col = 0: MsflexgridItens.Text = "" & !codprod
-        MsflexgridItens.Col = 1: MsflexgridItens.Text = "" & !descricao
-        MsflexgridItens.Col = 2: MsflexgridItens.Text = f_nulo(pnQtdeA, 0)
-        MsflexgridItens.Col = 3: MsflexgridItens.Text = f_nulo(pnQtdeP, 0)
-        MsflexgridItens.Col = 4: MsflexgridItens.Text = Format(f_nulo(!precounit, 0), "###,##0.00")
-        MsflexgridItens.Col = 5: MsflexgridItens.Text = Format(f_nulo(!totalitem, 0), "###,##0.00")
+        MSFlexGridItens.Rows = MSFlexGridItens.Rows + 1
+        MSFlexGridItens.Row = MSFlexGridItens.Rows - 1
+        MSFlexGridItens.Col = 0: MSFlexGridItens.text = "" & !codprod
+        MSFlexGridItens.Col = 1: MSFlexGridItens.text = "" & !descricao
+        MSFlexGridItens.Col = 2: MSFlexGridItens.text = f_nulo(pnQtdeA, 0)
+        MSFlexGridItens.Col = 3: MSFlexGridItens.text = f_nulo(pnQtdeP, 0)
+        MSFlexGridItens.Col = 4: MSFlexGridItens.text = Format(f_nulo(!precounit, 0), "###,##0.00")
+        MSFlexGridItens.Col = 5: MSFlexGridItens.text = Format(f_nulo(!totalitem, 0), "###,##0.00")
         
         .MoveNext
          
        Loop
-      MsflexgridItens.FixedRows = 1
+      MSFlexGridItens.FixedRows = 1
           
   End With
 
@@ -1102,18 +1142,18 @@ End Sub
 
 Private Sub sutotal()
    gnTotPed = 0
-   For i = 1 To MsflexgridItens.Rows - 1
-       MsflexgridItens.Row = i
-       MsflexgridItens.Col = 5
-       gnTotPed = gnTotPed + CDbl(Me.MsflexgridItens.Text)
+   For i = 1 To MSFlexGridItens.Rows - 1
+       MSFlexGridItens.Row = i
+       MSFlexGridItens.Col = 5
+       gnTotPed = gnTotPed + CDbl(Me.MSFlexGridItens.text)
    Next
-   LbltotaldoPedido.Caption = Format(gnTotPed, "###,###,##0.00")
+   LblTotaldoPedido.Caption = Format(gnTotPed, "###,###,##0.00")
 End Sub
 
 Private Sub TxtSelecionado_GotFocus()
     With TxtQtde
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -1121,16 +1161,16 @@ End Sub
 Private Sub TxtValorCheque_GotFocus()
    With TxtQtde
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
 
 Private Sub TxtValorCheque_LostFocus()
-   TxtValorCheque.Text = Format(TxtValorCheque.Text, "###,###,##0.00")
-   MSFlexGridCheques.AddItem TxtNumCheque.Text & vbTab _
-                         & MskDtaPara.Text & vbTab _
-                         & Format(TxtValorCheque.Text, "###,###,##0.00")
+   TxtValorCheque.text = Format(TxtValorCheque.text, "###,###,##0.00")
+   MSFlexGridCheques.AddItem TxtNumCheque.text & vbTab _
+                         & MskDtaPara.text & vbTab _
+                         & Format(TxtValorCheque.text, "###,###,##0.00")
    TxtNumCheque.SetFocus
 End Sub
 
@@ -1157,16 +1197,16 @@ Private Function fuVeEstoque()
   
   fuVeEstoque = True
   '*---> Verifica se tem estoque
-  With MsflexgridItens
+  With MSFlexGridItens
      For i = 1 To .Rows - 1
         .Col = 0
-        pcCodprod = .Text
+        pcCodprod = .text
         .Col = 2
-        pnQtdeP = Val(.Text)
+        pnQtdeP = Val(.text)
         .Col = 3
-        pnQtdeA = Val(.Text)
+        pnQtdeA = Val(.text)
         .Col = 4
-        pnPreco = CDbl(.Text)
+        pnPreco = CDbl(.text)
         gSql = "select estatual from tab_produtos where codprod = '" & pcCodprod & "'"
         prsEstoque.Open gSql, ConDb
         If pnQtdeP > f_nulo(prsEstoque!estatual, 0) Then
@@ -1208,7 +1248,7 @@ Private Sub suPegaUnidade()
 End Sub
 
 Private Sub TxtVlrentrada_LostFocus()
-   TxtVlrentrada.Text = Format(TxtVlrentrada, "###,###,##0.00")
+   TxtVlrentrada.text = Format(TxtVlrentrada, "###,###,##0.00")
 End Sub
 
 'Private Sub suImprimeCupom()
@@ -1463,7 +1503,7 @@ End Sub
 Private Sub TxtSelecionado_LostFocus()
 'TxtSelecionado.Text = Format("0", "###,##0.00")
   TxtQtde.Enabled = True
-  TxtQtde.Text = Format("1", "###,###")
+  TxtQtde.text = Format("1", "###,###")
   TxtQtde.SetFocus
 
 End Sub

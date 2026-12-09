@@ -27,6 +27,7 @@ Private Declare Function GetModuleFileName Lib "kernel32" _
          ByVal lpFileName As String, _
          ByVal nSize As Long) As Long
 
+
 Global ConDb As New ADODB.Connection
 Global gCmd As New Command
 
@@ -154,13 +155,14 @@ Sub Main()
     gRs.CursorType = adOpenForwardOnly
     gRs.CursorLocation = adUseServer
     gRs.LockType = adLockReadOnly
-   
+
     Dim fLogin As New frmLogin
     '
     Set ConDb = New ADODB.Connection
-    
+
     ConDb.CursorLocation = adUseClient
-    ConDb.ConnectionString = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source = " & App.Path & "\dados\DBsgl.mdb"
+    Dim cn As ADODB.Connection
+    ConDb.ConnectionString = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source = " & App.Path & "\dados\DBsmg2000.mdb;Jet OLEDB:Database Password=oyster;"
     ConDb.Open
     
     gOperador = "Master"
@@ -169,24 +171,24 @@ Sub Main()
     gSql = "select * FROM tab_lojas"
     gRs.Open gSql, ConDb, adOpenKeyset, adLockOptimistic
     '
-    gNome = gRs!nome
-    gSenha = gRs!senha
+    gNome = f_nulo(gRs!nome, "Info Sistemas")
+    gSenha = f_nulo(gRs!senha, "123456")
     gImpresso = f_nulo(gRs!Impresso, "")
     'gAtualizado = gRs!Atualizad
-    gCupom = gRs!divcupom
+    gCupom = f_nulo(gRs!divcupom, "")
     gMensagem1 = f_nulo(gRs!Mensagem1, "")
     gMensagem2 = f_nulo(gRs!Mensagem1, "")
     gPalavra = f_nulo(gRs!Palavra, "")
     gRs.Close
     '
-    If gSenha Then
-       fLogin.Show vbModal
-       If Not fLogin.OK Then
-          'Login Failed so exit app
-          End
-       End If
-       Unload fLogin
-    End If
+ '   If gSenha Then
+'       fLogin.Show vbModal
+'       If Not fLogin.OK Then
+'          'Login Failed so exit app
+'          End
+'       End If
+'       Unload fLogin
+ '   End If
     '
     frmSplash.lblCompanyProduct.Caption = gNome
     frmSplash.Show

@@ -492,11 +492,11 @@ Public Sub suGravaOrcamento()
   With FrmVendas.MSFlexGridItens
      For i = 1 To .Rows - 1
         .Col = 0
-        pcCodprod = .Text
+        pcCodprod = .text
         .Col = 2
-        pnQtde = Val(.Text)
+        pnQtde = Val(.text)
         .Col = 3
-        pnPreco = CDbl(.Text)
+        pnPreco = CDbl(.text)
         '*---> Insere nos Itens de Venda
         gSql = "INSERT INTO tab_itemvenda (nsu,codprod,qtde,precounit,operador,datatual) "
         gSql = gSql & " Values('" & Format(Str(gnSequencia), "000000000") & "','" & Format(pcCodprod, "000000") & "',"
@@ -859,7 +859,7 @@ Public Sub limpa_tela(frm As Form)
  For i = 0 To frm.Controls.Count - 1
     If TypeOf frm.Controls(i) Is TextBox Then
        frm.Controls(i).Enabled = True
-       frm.Controls(i).Text = ""
+       frm.Controls(i).text = ""
     End If
     'If TypeOf frm.Controls(i) Is MaskEdBox Then
     '   frm.Controls(i).Enabled = True
@@ -1418,5 +1418,15 @@ Public Sub WriteINI(Secao As String, Entrada As String, texto As String, Arquivo
   'Entrada=nome do que se encontra antes do sinal de igual
   'texto= valor que vem depois do igual
   WritePrivateProfileString Secao, Entrada, texto, Arquivo
+End Sub
+' Source - https://stackoverflow.com/a/36805761
+' Posted by Eduardo de Santana, modified by community. See post 'Timeline' for change history
+' Retrieved 2026-12-08, License - CC BY-SA 3.0
+
+Public Sub Sendkeys(text As Variant, Optional wait As Boolean = False)
+   Dim WshShell As Object
+   Set WshShell = CreateObject("wscript.shell")
+   WshShell.Sendkeys CStr(text), wait
+   Set WshShell = Nothing
 End Sub
 

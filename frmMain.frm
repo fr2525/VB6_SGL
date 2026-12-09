@@ -1,5 +1,5 @@
 VERSION 5.00
-Object = "{6B7E6392-850A-101B-AFC0-4210102A8DA7}#1.3#0"; "comctl32.Ocx"
+Object = "{6B7E6392-850A-101B-AFC0-4210102A8DA7}#1.3#0"; "comctl32.ocx"
 Begin VB.MDIForm frmMain 
    BackColor       =   &H00004000&
    Caption         =   "Vibe Informatica"
@@ -24,6 +24,7 @@ Begin VB.MDIForm frmMain
       BeginProperty Panels {0713E89E-850A-101B-AFC0-4210102A8DA7} 
          NumPanels       =   1
          BeginProperty Panel1 {0713E89F-850A-101B-AFC0-4210102A8DA7} 
+            TextSave        =   ""
             Key             =   ""
             Object.Tag             =   ""
          EndProperty
@@ -84,9 +85,6 @@ Begin VB.MDIForm frmMain
       End
       Begin VB.Menu Mntipovend 
          Caption         =   "Tipos de &Venda"
-      End
-      Begin VB.Menu MNCcusto 
-         Caption         =   "Centros de Cus&to"
       End
       Begin VB.Menu MnTipomov 
          Caption         =   "Tipos de &Movimentação"

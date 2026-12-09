@@ -4,16 +4,16 @@ Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
 Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
 Begin VB.Form FrmClientes 
    BorderStyle     =   3  'Fixed Dialog
-   ClientHeight    =   5985
+   ClientHeight    =   6135
    ClientLeft      =   1980
    ClientTop       =   1350
-   ClientWidth     =   8220
+   ClientWidth     =   8310
    KeyPreview      =   -1  'True
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   5985
-   ScaleWidth      =   8220
+   ScaleHeight     =   6135
+   ScaleWidth      =   8310
    ShowInTaskbar   =   0   'False
    Tag             =   "cadvend"
    Begin TabDlg.SSTab SSTab1 
@@ -37,49 +37,49 @@ Begin VB.Form FrmClientes
       TabCaption(1)   =   "Detalhe"
       TabPicture(1)   =   "FrmClientes.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Label2"
-      Tab(1).Control(1)=   "lblCep"
-      Tab(1).Control(2)=   "Label1"
-      Tab(1).Control(3)=   "LblUltimacompra"
-      Tab(1).Control(4)=   "Label11"
-      Tab(1).Control(5)=   "LblAniver"
-      Tab(1).Control(6)=   "Label9"
-      Tab(1).Control(7)=   "LblCelular"
-      Tab(1).Control(8)=   "LblTelefone"
-      Tab(1).Control(9)=   "Lblrg"
-      Tab(1).Control(10)=   "Lblcgc"
-      Tab(1).Control(11)=   "LblUf"
-      Tab(1).Control(12)=   "LblCidade"
-      Tab(1).Control(13)=   "LblBairro"
-      Tab(1).Control(14)=   "LblEnder"
-      Tab(1).Control(15)=   "LblCodclie"
-      Tab(1).Control(16)=   "LblNome(1)"
-      Tab(1).Control(17)=   "lblLabels(0)"
-      Tab(1).Control(18)=   "Label4"
-      Tab(1).Control(19)=   "Label5"
-      Tab(1).Control(20)=   "Label12"
+      Tab(1).Control(0)=   "TxtInsc_est"
+      Tab(1).Control(1)=   "ChkNegativo"
+      Tab(1).Control(2)=   "TxtSaldo"
+      Tab(1).Control(3)=   "TxtLimite"
+      Tab(1).Control(4)=   "Frame2"
+      Tab(1).Control(5)=   "Frame1"
+      Tab(1).Control(6)=   "TxtNome"
+      Tab(1).Control(7)=   "TxtEndereco"
+      Tab(1).Control(8)=   "TxtBairro"
+      Tab(1).Control(9)=   "TxtCidade"
+      Tab(1).Control(10)=   "TxtUf"
+      Tab(1).Control(11)=   "Txtcgc_cpf"
+      Tab(1).Control(12)=   "TxtRG"
+      Tab(1).Control(13)=   "TxtTelefone"
+      Tab(1).Control(14)=   "TxtCelular"
+      Tab(1).Control(15)=   "TxtDiaAniver"
+      Tab(1).Control(16)=   "TxtMesAniver"
+      Tab(1).Control(17)=   "TxtAnoAniver"
+      Tab(1).Control(18)=   "TxtEmail"
+      Tab(1).Control(19)=   "TxtContato"
+      Tab(1).Control(20)=   "TxtUltimaCompra"
       Tab(1).Control(21)=   "Txtcep"
-      Tab(1).Control(22)=   "TxtUltimaCompra"
-      Tab(1).Control(23)=   "TxtContato"
-      Tab(1).Control(24)=   "TxtEmail"
-      Tab(1).Control(25)=   "TxtAnoAniver"
-      Tab(1).Control(26)=   "TxtMesAniver"
-      Tab(1).Control(27)=   "TxtDiaAniver"
-      Tab(1).Control(28)=   "TxtCelular"
-      Tab(1).Control(29)=   "TxtTelefone"
-      Tab(1).Control(30)=   "TxtRG"
-      Tab(1).Control(31)=   "Txtcgc_cpf"
-      Tab(1).Control(32)=   "TxtUf"
-      Tab(1).Control(33)=   "TxtCidade"
-      Tab(1).Control(34)=   "TxtBairro"
-      Tab(1).Control(35)=   "TxtEndereco"
-      Tab(1).Control(36)=   "TxtNome"
-      Tab(1).Control(37)=   "Frame1"
-      Tab(1).Control(38)=   "Frame2"
-      Tab(1).Control(39)=   "TxtLimite"
-      Tab(1).Control(40)=   "TxtSaldo"
-      Tab(1).Control(41)=   "ChkNegativo"
-      Tab(1).Control(42)=   "TxtInsc_est"
+      Tab(1).Control(22)=   "Label12"
+      Tab(1).Control(23)=   "Label5"
+      Tab(1).Control(24)=   "Label4"
+      Tab(1).Control(25)=   "lblLabels(0)"
+      Tab(1).Control(26)=   "LblNome(1)"
+      Tab(1).Control(27)=   "LblCodclie"
+      Tab(1).Control(28)=   "LblEnder"
+      Tab(1).Control(29)=   "LblBairro"
+      Tab(1).Control(30)=   "LblCidade"
+      Tab(1).Control(31)=   "LblUf"
+      Tab(1).Control(32)=   "Lblcgc"
+      Tab(1).Control(33)=   "Lblrg"
+      Tab(1).Control(34)=   "LblTelefone"
+      Tab(1).Control(35)=   "LblCelular"
+      Tab(1).Control(36)=   "Label9"
+      Tab(1).Control(37)=   "LblAniver"
+      Tab(1).Control(38)=   "Label11"
+      Tab(1).Control(39)=   "LblUltimacompra"
+      Tab(1).Control(40)=   "Label1"
+      Tab(1).Control(41)=   "lblCep"
+      Tab(1).Control(42)=   "Label2"
       Tab(1).ControlCount=   43
       Begin VB.TextBox TxtInsc_est 
          Height          =   285
@@ -281,7 +281,7 @@ Begin VB.Form FrmClientes
       End
       Begin VB.TextBox TxtEndereco 
          Height          =   285
-         Left            =   -73965
+         Left            =   -74025
          TabIndex        =   2
          Top             =   855
          Width           =   3600
@@ -626,30 +626,30 @@ Private lPrimeiro As Boolean
 
 Private Sub Carrega_tela()
    limpa_tela Me
-   Me.LblCodclie = gRs("codcli")
-   Me.TxtNome.Text = gRs("nome")
-   If Not IsNull(gRs("endereco")) Then Me.TxtEndereco.Text = gRs("endereco")
-   If Not IsNull(gRs("bairro")) Then Me.TxtBairro.Text = gRs("bairro")
-   If Not IsNull(gRs("Cidade")) Then Me.TxtCidade.Text = gRs("Cidade")
-   If Not IsNull(gRs("estado")) Then Me.TxtUf.Text = gRs("estado")
-   If Not IsNull(gRs("cep")) Then Me.Txtcep.Text = gRs("cep")
-   If Not IsNull(gRs("cgccpf")) Then Me.Txtcgc_cpf.Text = gRs("cgccpf")
-   If Not IsNull(gRs("rg")) Then Me.TxtRG.Text = gRs("rg")
-   If Not IsNull(gRs("Telefone")) Then Me.TxtTelefone.Text = gRs("Telefone")
-   If Not IsNull(gRs("celular")) Then Me.TxtCelular.Text = gRs("celular")
-   If Not IsNull(gRs("diaAniver")) Then Me.TxtDiaAniver.Text = gRs("diaAniver")
-   If Not IsNull(gRs("MesAniver")) Then Me.TxtMesAniver.Text = gRs("MesAniver")
-   If Not IsNull(gRs("AnoAniver")) Then Me.TxtAnoAniver.Text = gRs("AnoAniver")
-   If Not IsNull(gRs("Ultcompra")) Then Me.TxtUltimaCompra.Text = Format(gRs("Ultcompra"), "dd/mm/YYYY")
-   If Not IsNull(gRs("email")) Then Me.TxtContato.Text = gRs("email")
-   If Not IsNull(gRs("contato")) Then Me.TxtContato.Text = gRs("contato")
-   If Not IsNull(gRs("limite")) Then Me.TxtLimite.Text = Format(gRs("Limite"), "###,###,##0.00")
-   If Not IsNull(gRs("Saldo")) Then Me.TxtSaldo.Text = Format(gRs("saldo"), "###,###,##0.00")
-   If Not IsNull(gRs("EndCobra")) Then Me.TxtEndCobra.Text = gRs("EndCobra")
-   If Not IsNull(gRs("BairCobra")) Then Me.TxtBairCobra.Text = gRs("BairCobra")
-   If Not IsNull(gRs("UFCobra")) Then Me.TxtUFCobra.Text = gRs("UFCobra")
-   If Not IsNull(gRs("CepCobra")) Then Me.TxtCepcobra.Text = gRs("CepCobra")
-   If Not IsNull(gRs("Insc_est")) Then Me.TxtInsc_est.Text = gRs("Insc_est")
+   Me.LblCodclie = gRs("codigo")
+   Me.TxtNome.text = gRs("nome")
+   If Not IsNull(gRs("endereco")) Then Me.TxtEndereco.text = gRs("endereco")
+   If Not IsNull(gRs("bairro")) Then Me.TxtBairro.text = gRs("bairro")
+   If Not IsNull(gRs("Cidade")) Then Me.TxtCidade.text = gRs("Cidade")
+   If Not IsNull(gRs("estado")) Then Me.TxtUf.text = gRs("estado")
+   If Not IsNull(gRs("cep")) Then Me.Txtcep.text = gRs("cep")
+   If Not IsNull(gRs("cgccpf")) Then Me.Txtcgc_cpf.text = gRs("cgccpf")
+   If Not IsNull(gRs("rg")) Then Me.TxtRG.text = gRs("rg")
+   If Not IsNull(gRs("Telefone")) Then Me.TxtTelefone.text = gRs("Telefone")
+   If Not IsNull(gRs("celular")) Then Me.TxtCelular.text = gRs("celular")
+   If Not IsNull(gRs("diaAniver")) Then Me.TxtDiaAniver.text = gRs("diaAniver")
+   If Not IsNull(gRs("MesAniver")) Then Me.TxtMesAniver.text = gRs("MesAniver")
+   If Not IsNull(gRs("AnoAniver")) Then Me.TxtAnoAniver.text = gRs("AnoAniver")
+   If Not IsNull(gRs("Ultcompra")) Then Me.TxtUltimaCompra.text = Format(gRs("Ultcompra"), "dd/mm/YYYY")
+   If Not IsNull(gRs("email")) Then Me.TxtContato.text = gRs("email")
+   If Not IsNull(gRs("contato")) Then Me.TxtContato.text = gRs("contato")
+   If Not IsNull(gRs("limite")) Then Me.TxtLimite.text = Format(gRs("Limite"), "###,###,##0.00")
+   If Not IsNull(gRs("Saldo")) Then Me.TxtSaldo.text = Format(gRs("saldo"), "###,###,##0.00")
+   If Not IsNull(gRs("EndCobra")) Then Me.TxtEndCobra.text = gRs("EndCobra")
+   If Not IsNull(gRs("BairCobra")) Then Me.TxtBairCobra.text = gRs("BairCobra")
+   If Not IsNull(gRs("UFCobra")) Then Me.TxtUFCobra.text = gRs("UFCobra")
+   If Not IsNull(gRs("CepCobra")) Then Me.TxtCepcobra.text = gRs("CepCobra")
+   If Not IsNull(gRs("Insc_est")) Then Me.TxtInsc_est.text = gRs("Insc_est")
    Me.ChkNegativo.Value = IIf(gRs!Negativo = False, 0, 1)
 End Sub
 Private Sub cmdAdd_Click()
@@ -674,7 +674,7 @@ Private Sub cmdDelete_Click()
     'this may produce an error if you delete the last
     'record or the only record in the recordset
     If MsgBox("Deseja realmente apagar este Cliente ? ", vbYesNo, "Atenção") = vbYes Then
-        gSql = "delete * from tab_clientes where codcli = " & Val(Me.LblCodclie.Caption)
+        gSql = "delete * from tab_clientes where codigo = " & Val(Me.LblCodclie.Caption)
         ConDb.Execute gSql
         gRs.Close
         Abre_Le_rst
@@ -727,7 +727,7 @@ Private Sub cmdUpdate_Click()
    
    gRs.Close
    If lIncluir Then
-      gSql = "SELECT nome,cgccpf from tab_clientes WHERE cgccpf = '" & Txtcgc_cpf.Text & "'"
+      gSql = "SELECT nome,cgccpf from tab_clientes WHERE cgccpf = '" & Txtcgc_cpf.text & "'"
       prsCliente.Open gSql, ConDb, adOpenKeyset
       If prsCliente.BOF And prsCliente.EOF Then
          prsCliente.Close
@@ -741,37 +741,37 @@ Private Sub cmdUpdate_Click()
       End If
       lIncluir = False
    Else
-      gSql = "UPDATE  tab_clientes SET Nome = '" & Me.TxtNome.Text & "',"
-      gSql = gSql & " endereco = '" & Me.TxtEndereco.Text & "',"
-      gSql = gSql & " bairro = '" & Me.TxtBairro.Text & " ',"
-      gSql = gSql & " Cidade = '" & Me.TxtCidade.Text & " ',"
-      gSql = gSql & " estado = '" & Me.TxtUf.Text & "',"
-      gSql = gSql & " CEP  = '" & Me.Txtcep.Text & "',"
-      gSql = gSql & " CgcCpf = '" & Me.Txtcgc_cpf.Text & "',"
-      gSql = gSql & " rg = '" & Me.TxtRG.Text & " ',"
-      gSql = gSql & " telefone = '" & Me.TxtTelefone.Text & "',"
-      gSql = gSql & " celular = '" & Me.TxtCelular.Text & "',"
-      gSql = gSql & " diaaniver = '" & f_nulo(Me.TxtDiaAniver.Text, " ") & "',"
-      gSql = gSql & " mesaniver = '" & f_nulo(Me.TxtMesAniver.Text, " ") & "',"
-      gSql = gSql & " anoaniver = '" & f_nulo(Me.TxtAnoAniver.Text, " ") & "',"
-      gSql = gSql & " email = '" & f_nulo(Me.TxtEmail.Text, " ") & "',"
-      gSql = gSql & " contato = '" & f_nulo(Me.TxtContato.Text, " ") & "',"
-      If Me.TxtUltimaCompra.Text <> "" Then
-         gSql = gSql & " ultcompra =  '" & CDate(Me.TxtUltimaCompra.Text) & "',"
+      gSql = "UPDATE  tab_clientes SET Nome = '" & Me.TxtNome.text & "',"
+      gSql = gSql & " endereco = '" & Me.TxtEndereco.text & "',"
+      gSql = gSql & " bairro = '" & Me.TxtBairro.text & " ',"
+      gSql = gSql & " Cidade = '" & Me.TxtCidade.text & " ',"
+      gSql = gSql & " estado = '" & Me.TxtUf.text & "',"
+      gSql = gSql & " CEP  = '" & Me.Txtcep.text & "',"
+      gSql = gSql & " CgcCpf = '" & Me.Txtcgc_cpf.text & "',"
+      gSql = gSql & " rg = '" & Me.TxtRG.text & " ',"
+      gSql = gSql & " telefone = '" & Me.TxtTelefone.text & "',"
+      gSql = gSql & " celular = '" & Me.TxtCelular.text & "',"
+      gSql = gSql & " diaaniver = '" & f_nulo(Me.TxtDiaAniver.text, " ") & "',"
+      gSql = gSql & " mesaniver = '" & f_nulo(Me.TxtMesAniver.text, " ") & "',"
+      gSql = gSql & " anoaniver = '" & f_nulo(Me.TxtAnoAniver.text, " ") & "',"
+      gSql = gSql & " email = '" & f_nulo(Me.TxtEmail.text, " ") & "',"
+      gSql = gSql & " contato = '" & f_nulo(Me.TxtContato.text, " ") & "',"
+      If Me.TxtUltimaCompra.text <> "" Then
+         gSql = gSql & " ultcompra =  '" & CDate(Me.TxtUltimaCompra.text) & "',"
       Else
          gSql = gSql & " ultcompra =  '',"
       End If
-      gSql = gSql & "limite = " & Replace(f_nulo(Me.TxtLimite.Text, 0), ",", ".") & ","
-      gSql = gSql & "Saldo = " & Replace(f_nulo(Me.TxtSaldo.Text, 0), ",", ".") & ","
-      gSql = gSql & "EndCobra = '" & Me.TxtEndCobra.Text & "',"
-      gSql = gSql & "Baircobra = '" & Me.TxtBairCobra.Text & "',"
-      gSql = gSql & "CidaCobra = '" & Me.TxtCidaCobra.Text & "',"
-      gSql = gSql & "UFcobra = '" & Me.TxtUFCobra.Text & "',"
-      gSql = gSql & "CepCobra = '" & Me.TxtCepcobra.Text & "',"
+      gSql = gSql & "limite = " & Replace(f_nulo(Me.TxtLimite.text, 0), ",", ".") & ","
+      gSql = gSql & "Saldo = " & Replace(f_nulo(Me.TxtSaldo.text, 0), ",", ".") & ","
+      gSql = gSql & "EndCobra = '" & Me.TxtEndCobra.text & "',"
+      gSql = gSql & "Baircobra = '" & Me.TxtBairCobra.text & "',"
+      gSql = gSql & "CidaCobra = '" & Me.TxtCidaCobra.text & "',"
+      gSql = gSql & "UFcobra = '" & Me.TxtUFCobra.text & "',"
+      gSql = gSql & "CepCobra = '" & Me.TxtCepcobra.text & "',"
       gSql = gSql & "Negativo = " & Me.ChkNegativo.Value & ","
-      gSql = gSql & "Insc_Est = '" & Me.TxtInsc_est.Text & "'"
+      gSql = gSql & "Insc_Est = '" & Me.TxtInsc_est.text & "'"
       gSql = gSql & " ,operador = '" & gOperador & "', datatual = Cdate('" & Date & "')"
-      gSql = gSql & " WHERE codcli = " & Me.LblCodclie.Caption
+      gSql = gSql & " WHERE codigo = " & Me.LblCodclie.Caption
       ConDb.Execute gSql
       
    End If
@@ -809,7 +809,7 @@ Private Sub Form_Activate()
          ConDb.Execute gSql
          gRs.Close
          Abre_Le_rst
-         Me.LblCodclie.Caption = gRs!codcli
+         Me.LblCodclie.Caption = gRs!codigo
          cmdEditar_Click
          lPrimeiro = True
       Exit Sub
@@ -819,10 +819,10 @@ Private Sub Form_Activate()
       
    Else
       gRs.MoveFirst
-      Me.LblCodclie.Caption = gRs!codcli
+      Me.LblCodclie.Caption = gRs!codigo
       gRs.Close
       gSql = "Select * from tab_clientes "
-      gSql = gSql & " WHERE codcli = " & Val(Me.LblCodclie.Caption)
+      gSql = gSql & " WHERE codigo = " & Val(Me.LblCodclie.Caption)
       gRs.Open gSql, ConDb, adOpenForwardOnly
       Carrega_tela
       Desabilita Me
@@ -839,7 +839,7 @@ Private Sub Form_Activate()
 End Sub
 
 Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
-  If KeyCode = vbKeyReturn Then SendKeys "{TAB}"
+  If KeyCode = vbKeyReturn Then Sendkeys "{TAB}"
 End Sub
 
 Private Sub Form_Load()
@@ -855,8 +855,7 @@ Private Sub Form_Unload(Cancel As Integer)
     Screen.MousePointer = vbDefault
 End Sub
 Private Sub Abre_Le_rst()
-   gSql = "select Codcli,nome,telefone,endereco,bairro,cidade,estado,cep,celular,ultcompra"
-   gSql = gSql & " FROM tab_clientes"
+   gSql = "select * FROM tab_clientes"
    gRs.Open gSql, ConDb, adOpenKeyset
    
 End Sub
@@ -874,22 +873,22 @@ Private Sub Carrega_Grid()
          MSFlexGrid1.Rows = MSFlexGrid1.Rows + 1
          MSFlexGrid1.Row = MSFlexGrid1.Rows - 1
             
-         MSFlexGrid1.Col = 0: MSFlexGrid1.Text = f_nulo(!codcli, "")
-         MSFlexGrid1.Col = 1: MSFlexGrid1.Text = f_nulo(!nome, "")
-         MSFlexGrid1.Col = 2: MSFlexGrid1.Text = f_nulo(!Telefone, "")
-         MSFlexGrid1.Col = 3: MSFlexGrid1.Text = f_nulo(!endereco, "")
-         MSFlexGrid1.Col = 4: MSFlexGrid1.Text = f_nulo(!bairro, "")
-         MSFlexGrid1.Col = 5: MSFlexGrid1.Text = f_nulo(!Cidade, "")
-         MSFlexGrid1.Col = 6: MSFlexGrid1.Text = f_nulo(!estado, "")
-         MSFlexGrid1.Col = 7: MSFlexGrid1.Text = f_nulo(!cep, "")
+         MSFlexGrid1.Col = 0: MSFlexGrid1.text = f_nulo(!codigo, "")
+         MSFlexGrid1.Col = 1: MSFlexGrid1.text = f_nulo(!nome, "")
+         MSFlexGrid1.Col = 2: MSFlexGrid1.text = f_nulo(!Telefone, "")
+         MSFlexGrid1.Col = 3: MSFlexGrid1.text = f_nulo(!endereco, "")
+         MSFlexGrid1.Col = 4: MSFlexGrid1.text = f_nulo(!bairro, "")
+         MSFlexGrid1.Col = 5: MSFlexGrid1.text = f_nulo(!Cidade, "")
+         MSFlexGrid1.Col = 6: MSFlexGrid1.text = f_nulo(!estado, "")
+         MSFlexGrid1.Col = 7: MSFlexGrid1.text = f_nulo(!cep, "")
         ' MSFlexGrid1.Col = 8: MSFlexGrid1.Text = f_nulo(!cgccpf, "")
         ' MSFlexGrid1.Col = 9: MSFlexGrid1.Text = f_nulo(!rg, "")
         ' MSFlexGrid1.Col = 10: MSFlexGrid1.Text = f_nulo(!diaAniver, "")
         ' MSFlexGrid1.Col = 11: MSFlexGrid1.Text = f_nulo(!MesAniver, "")
         ' MSFlexGrid1.Col = 12: MSFlexGrid1.Text = f_nulo(!AnoAniver, "")
-         MSFlexGrid1.Col = 8: MSFlexGrid1.Text = f_nulo(!celular, "")
+         MSFlexGrid1.Col = 8: MSFlexGrid1.text = f_nulo(!celular, "")
 
-         MSFlexGrid1.Col = 9: MSFlexGrid1.Text = f_nulo(!Ultcompra, "01/01/2002")
+         MSFlexGrid1.Col = 9: MSFlexGrid1.text = f_nulo(!Ultcompra, "01/01/2002")
         ' MSFlexGrid1.Col = 15: MSFlexGrid1.Text = f_nulo(!email, "")
         ' MSFlexGrid1.Col = 16: MSFlexGrid1.Text = f_nulo(!contato, "")
         ' MSFlexGrid1.Col = 17: MSFlexGrid1.Text = Format(f_nulo(!limite, 0), "###,###,##0.00")
@@ -942,21 +941,21 @@ Private Sub MSFlexGrid1_Click()
     
     .Row = oldrow
     
-    .Col = 0:   LblCodclie.Caption = .Text: .CellBackColor = vbYellow
-    .Col = 1:   TxtNome.Text = .Text: .CellBackColor = vbYellow
-    .Col = 2:   TxtTelefone.Text = .Text: .CellBackColor = vbYellow
-    .Col = 3:   TxtEndereco.Text = .Text: .CellBackColor = vbYellow
-    .Col = 4:   TxtBairro.Text = .Text: .CellBackColor = vbYellow
-    .Col = 5:   TxtCidade.Text = .Text: .CellBackColor = vbYellow
-    .Col = 6:   TxtUf.Text = .Text: .CellBackColor = vbYellow
-    .Col = 7:   Txtcep.Text = .Text: .CellBackColor = vbYellow
+    .Col = 0:   LblCodclie.Caption = .text: .CellBackColor = vbYellow
+    .Col = 1:   TxtNome.text = .text: .CellBackColor = vbYellow
+    .Col = 2:   TxtTelefone.text = .text: .CellBackColor = vbYellow
+    .Col = 3:   TxtEndereco.text = .text: .CellBackColor = vbYellow
+    .Col = 4:   TxtBairro.text = .text: .CellBackColor = vbYellow
+    .Col = 5:   TxtCidade.text = .text: .CellBackColor = vbYellow
+    .Col = 6:   TxtUf.text = .text: .CellBackColor = vbYellow
+    .Col = 7:   Txtcep.text = .text: .CellBackColor = vbYellow
     '.Col = 8:   Txtcgc_cpf.Text = .Text: .CellBackColor = vbYellow
     '.Col = 9:   TxtRG.Text = .Text: .CellBackColor = vbYellow
        
     '.Col = 10:  TxtDiaAniver.Text = .Text: .CellBackColor = vbYellow
     '.Col = 11:  TxtMesAniver.Text = .Text: .CellBackColor = vbYellow
     '.Col = 12:  TxtAnoAniver.Text = Right(.Text, 2): .CellBackColor = vbYellow
-    .Col = 9:  TxtCelular.Text = .Text: .CellBackColor = vbYellow
+    .Col = 9:  TxtCelular.text = .text: .CellBackColor = vbYellow
     '.Col = 14:  TxtUltimaCompra.Text = .Text: .CellBackColor = vbYellow
     '.Col = 15:  TxtEmail.Text = .Text: .CellBackColor = vbYellow
     '.Col = 16:  TxtContato.Text = .Text: .CellBackColor = vbYellow
@@ -977,7 +976,7 @@ Private Sub MSFlexGrid1_Click()
 End With
 gRs.Close
 gSql = "Select * from tab_clientes "
-gSql = gSql & " WHERE codcli = " & Val(Me.LblCodclie.Caption)
+gSql = gSql & " WHERE codigo = " & Val(Me.LblCodclie.Caption)
 gRs.Open gSql, ConDb, adOpenForwardOnly
 Carrega_tela
 Desabilita Me
@@ -991,35 +990,35 @@ Private Sub suInsert()
     gSql = gSql & "CEP,CgcCpf,rg,telefone,celular,diaaniver,mesaniver,anoaniver,"
     gSql = gSql & "email,contato,ultcompra,limite,saldo,endcobra,baircobra,"
     gSql = gSql & "cidacobra,ufcobra,cepcobra,negativo,insc_est,operador,datatual) "
-    gSql = gSql & "VALUES ('" & Me.TxtNome.Text & "','"
-    gSql = gSql & Me.TxtEndereco.Text & "','"
-    gSql = gSql & Me.TxtBairro.Text & "','"
-    gSql = gSql & Me.TxtCidade.Text & "','"
-    gSql = gSql & Me.TxtUf.Text & "','"
-    gSql = gSql & Me.Txtcep.Text & "','"
-    gSql = gSql & Me.Txtcgc_cpf.Text & "','"
-    gSql = gSql & Me.TxtRG.Text & "','"
-    gSql = gSql & Me.TxtTelefone.Text & "','"
-    gSql = gSql & Me.TxtCelular.Text & "','"
-    gSql = gSql & Me.TxtDiaAniver.Text & "','"
-    gSql = gSql & Me.TxtMesAniver.Text & "','"
-    gSql = gSql & Me.TxtAnoAniver.Text & "','"
-    gSql = gSql & Me.TxtEmail.Text & "','"
-    gSql = gSql & Me.TxtContato.Text & "',"
-    If Me.TxtUltimaCompra.Text <> "" Then
-       gSql = gSql & "'" & CDate(Me.TxtUltimaCompra.Text) & "','"
+    gSql = gSql & "VALUES ('" & Me.TxtNome.text & "','"
+    gSql = gSql & Me.TxtEndereco.text & "','"
+    gSql = gSql & Me.TxtBairro.text & "','"
+    gSql = gSql & Me.TxtCidade.text & "','"
+    gSql = gSql & Me.TxtUf.text & "','"
+    gSql = gSql & Me.Txtcep.text & "','"
+    gSql = gSql & Me.Txtcgc_cpf.text & "','"
+    gSql = gSql & Me.TxtRG.text & "','"
+    gSql = gSql & Me.TxtTelefone.text & "','"
+    gSql = gSql & Me.TxtCelular.text & "','"
+    gSql = gSql & Me.TxtDiaAniver.text & "','"
+    gSql = gSql & Me.TxtMesAniver.text & "','"
+    gSql = gSql & Me.TxtAnoAniver.text & "','"
+    gSql = gSql & Me.TxtEmail.text & "','"
+    gSql = gSql & Me.TxtContato.text & "',"
+    If Me.TxtUltimaCompra.text <> "" Then
+       gSql = gSql & "'" & CDate(Me.TxtUltimaCompra.text) & "','"
     Else
        gSql = gSql & "NULL,'"
     End If
-    gSql = gSql & Replace(Me.TxtLimite.Text, ",", ".") & "','"
-    gSql = gSql & Replace(Me.TxtSaldo.Text, ",", ".") & "','"
-    gSql = gSql & Me.TxtEndCobra.Text & "','"
-    gSql = gSql & Me.TxtBairCobra.Text & "','"
-    gSql = gSql & Me.TxtCidaCobra.Text & "','"
-    gSql = gSql & Me.TxtUFCobra.Text & "','"
-    gSql = gSql & Me.TxtCepcobra.Text & "','"
+    gSql = gSql & Replace(Me.TxtLimite.text, ",", ".") & "','"
+    gSql = gSql & Replace(Me.TxtSaldo.text, ",", ".") & "','"
+    gSql = gSql & Me.TxtEndCobra.text & "','"
+    gSql = gSql & Me.TxtBairCobra.text & "','"
+    gSql = gSql & Me.TxtCidaCobra.text & "','"
+    gSql = gSql & Me.TxtUFCobra.text & "','"
+    gSql = gSql & Me.TxtCepcobra.text & "','"
     gSql = gSql & Me.ChkNegativo.Value & "','"
-    gSql = gSql & Me.TxtInsc_est.Text & "','"
+    gSql = gSql & Me.TxtInsc_est.text & "','"
     gSql = gSql & gOperador & "',Cdate('" & Date & "'))"
 
 End Sub
@@ -1035,7 +1034,7 @@ End Sub
 Private Sub TxtBairro_GotFocus()
  With TxtBairro
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 End Sub
 
@@ -1050,7 +1049,7 @@ End Sub
 Private Sub Txtcep_GotFocus()
    With Txtcep
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -1066,7 +1065,7 @@ End Sub
 Private Sub Txtcgc_cpf_GotFocus()
    With Txtcgc_cpf
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 End Sub
 
@@ -1081,7 +1080,7 @@ End Sub
 Private Sub TxtCidade_GotFocus()
    With TxtCidade
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 End Sub
 
@@ -1108,7 +1107,7 @@ End Sub
 Private Sub TxtEndereco_GotFocus()
  With TxtEndereco
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 End Sub
 
@@ -1119,7 +1118,7 @@ End Sub
 Private Sub TxtInsc_est_GotFocus()
    With TxtInsc_est
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -1139,7 +1138,7 @@ End Sub
 Private Sub TxtNome_GotFocus()
    With TxtNome
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 End Sub
 
@@ -1150,7 +1149,7 @@ End Sub
 Private Sub TxtRG_GotFocus()
    With TxtRG
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -1170,7 +1169,7 @@ End Sub
 Private Sub TxtUf_GotFocus()
  With TxtUf
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 End Sub
 
@@ -1179,7 +1178,7 @@ Private Sub TxtUf_KeyPress(KeyAscii As Integer)
 End Sub
 
 Private Sub TxtUf_LostFocus()
-   TxtUf.Text = UCase(TxtUf.Text)
+   TxtUf.text = UCase(TxtUf.text)
 End Sub
 
 Private Sub TxtUFCobra_KeyPress(KeyAscii As Integer)
@@ -1187,7 +1186,7 @@ Private Sub TxtUFCobra_KeyPress(KeyAscii As Integer)
 End Sub
 
 Private Sub TxtUFCobra_LostFocus()
-   TxtUFCobra.Text = UCase(TxtUFCobra.Text)
+   TxtUFCobra.text = UCase(TxtUFCobra.text)
 End Sub
 
 Private Sub TxtUltimaCompra_KeyPress(KeyAscii As Integer)

@@ -102,7 +102,7 @@ End Sub
 
 Private Sub CmdAlterar_Click()
     MsflxOrca.Col = 0
-    gnSequencia = MsflxOrca.Text
+    gnSequencia = MsflxOrca.text
     Unload Me
     FrmVendas.Show vbModal
     
@@ -114,7 +114,7 @@ End Sub
 
 Private Sub Command1_Click()
    MsflxOrca.Col = 0
-   gnSequencia = Val(MsflxOrca.Text)
+   gnSequencia = Val(MsflxOrca.text)
    If MsgBox("Deseja Realmente excluir o orçamento de no. " & Format(gnSequencia, "000000") & " ??? ", vbYesNo, "Atenção " & gOperador) = vbYes Then
       gSql = "DELETE FROM tab_vendas WHERE nsu = '" & Format(gnSequencia, "000000000") & "'"
       ConDb.Execute gSql
@@ -140,8 +140,8 @@ End Sub
 
 Private Sub suCarregaDados()
 
-    gSql = "select nsu,tab_clientes.nome,dta_venda from tab_vendas,tab_clientes "
-    gSql = gSql & "where tab_vendas.tipovenda = 0 and tab_clientes.codcli = tab_vendas.codcli"
+    gSql = "select sequencia,tab_clientes.nome,dta_venda from tab_vendas,tab_clientes "
+    gSql = gSql & "where tab_vendas.tipovenda = 0 and tab_clientes.codigo = tab_vendas.codcli"
     gRs.Open gSql, ConDb, adOpenKeyset
     If gRs.BOF And gRs.EOF Then
        MsgBox "Arquivo de Orçamentos está vazio. Entre com um novo ", vbOKOnly, "Atenção " & gOperador
@@ -160,13 +160,13 @@ Private Sub Carrega_Grid_orca()
   MsflxOrca.Row = 0
   
   MsflxOrca.Col = 0
-  MsflxOrca.Text = "Numero"
+  MsflxOrca.text = "Numero"
   MsflxOrca.ColWidth(0) = 1100
   MsflxOrca.Col = 1
-  MsflxOrca.Text = "Nome do Cliente"
+  MsflxOrca.text = "Nome do Cliente"
   MsflxOrca.ColWidth(1) = 4400
   MsflxOrca.Col = 2
-  MsflxOrca.Text = "Data"
+  MsflxOrca.text = "Data"
   MsflxOrca.ColWidth(2) = 1300
   
   MsflxOrca.Row = 0
@@ -179,9 +179,9 @@ Private Sub Carrega_Grid_orca()
       Do While Not .EOF
          MsflxOrca.Rows = MsflxOrca.Rows + 1
          MsflxOrca.Row = MsflxOrca.Rows - 1
-         MsflxOrca.Col = 0: MsflxOrca.Text = f_nulo(!nsu, "")
-         MsflxOrca.Col = 1: MsflxOrca.Text = f_nulo(!nome, "")
-         MsflxOrca.Col = 2: MsflxOrca.Text = f_nulo(!dta_venda, "")
+         MsflxOrca.Col = 0: MsflxOrca.text = f_nulo(!nsu, "")
+         MsflxOrca.Col = 1: MsflxOrca.text = f_nulo(!nome, "")
+         MsflxOrca.Col = 2: MsflxOrca.text = f_nulo(!dta_venda, "")
          .MoveNext
        Loop
        MsflxOrca.FixedRows = 1

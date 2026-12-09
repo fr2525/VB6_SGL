@@ -1,6 +1,6 @@
 VERSION 5.00
-Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "MSFLXGRD.OCX"
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
+Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "msflxgrd.ocx"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
 Begin VB.Form FrmProdutos 
    Caption         =   "FrmProdutos"
    ClientHeight    =   6615
@@ -21,17 +21,17 @@ Begin VB.Form FrmProdutos
       _ExtentY        =   11404
       _Version        =   393216
       Tabs            =   2
-      Tab             =   1
       TabsPerRow      =   2
       TabHeight       =   520
       TabCaption(0)   =   "Lista"
       TabPicture(0)   =   "FrmProdutos.frx":0000
-      Tab(0).ControlEnabled=   0   'False
+      Tab(0).ControlEnabled=   -1  'True
       Tab(0).Control(0)=   "MSFlexGrdProd"
+      Tab(0).Control(0).Enabled=   0   'False
       Tab(0).ControlCount=   1
       TabCaption(1)   =   "Detalhe"
       TabPicture(1)   =   "FrmProdutos.frx":001C
-      Tab(1).ControlEnabled=   -1  'True
+      Tab(1).ControlEnabled=   0   'False
       Tab(1).Control(0)=   "Label6"
       Tab(1).Control(0).Enabled=   0   'False
       Tab(1).Control(1)=   "Label5"
@@ -81,7 +81,7 @@ Begin VB.Form FrmProdutos
       Tab(1).ControlCount=   23
       Begin MSFlexGridLib.MSFlexGrid MSFlxGridaux 
          Height          =   990
-         Left            =   135
+         Left            =   -74865
          TabIndex        =   46
          Top             =   5235
          Visible         =   0   'False
@@ -102,7 +102,7 @@ Begin VB.Form FrmProdutos
       Begin VB.Frame FraFornecedores 
          Caption         =   "Fornecedores"
          Height          =   1725
-         Left            =   1500
+         Left            =   -73500
          TabIndex        =   44
          Top             =   3645
          Width           =   6240
@@ -127,7 +127,7 @@ Begin VB.Form FrmProdutos
       Begin VB.TextBox TxtEstminimo 
          Alignment       =   1  'Right Justify
          Height          =   315
-         Left            =   3405
+         Left            =   -71595
          TabIndex        =   16
          Text            =   "0"
          Top             =   3015
@@ -136,7 +136,7 @@ Begin VB.Form FrmProdutos
       Begin VB.TextBox TxtEstatual 
          Alignment       =   1  'Right Justify
          Height          =   315
-         Left            =   1335
+         Left            =   -73665
          TabIndex        =   15
          Text            =   "0"
          Top             =   3015
@@ -154,7 +154,7 @@ Begin VB.Form FrmProdutos
          EndProperty
          Enabled         =   0   'False
          Height          =   315
-         Left            =   7545
+         Left            =   -67455
          TabIndex        =   18
          Text            =   "99/99/9999"
          Top             =   3015
@@ -172,7 +172,7 @@ Begin VB.Form FrmProdutos
          EndProperty
          Enabled         =   0   'False
          Height          =   315
-         Left            =   5340
+         Left            =   -69660
          TabIndex        =   17
          Text            =   "99/99/9999"
          Top             =   3015
@@ -180,7 +180,7 @@ Begin VB.Form FrmProdutos
       End
       Begin VB.Frame Frame4 
          Height          =   735
-         Left            =   2175
+         Left            =   -72825
          TabIndex        =   39
          Top             =   5460
          Width           =   4245
@@ -255,7 +255,7 @@ Begin VB.Form FrmProdutos
       End
       Begin MSFlexGridLib.MSFlexGrid MSFlexGrdProd 
          Height          =   5355
-         Left            =   -74805
+         Left            =   195
          TabIndex        =   38
          Top             =   750
          Width           =   8295
@@ -279,7 +279,7 @@ Begin VB.Form FrmProdutos
       Begin VB.Frame Frame3 
          Caption         =   "Preços: "
          Height          =   1245
-         Left            =   495
+         Left            =   -74505
          TabIndex        =   26
          Top             =   1665
          Width           =   7755
@@ -465,7 +465,7 @@ Begin VB.Form FrmProdutos
       End
       Begin VB.TextBox TxtCodigo 
          Height          =   285
-         Left            =   1155
+         Left            =   -73845
          MaxLength       =   6
          TabIndex        =   1
          Top             =   495
@@ -473,28 +473,28 @@ Begin VB.Form FrmProdutos
       End
       Begin VB.ComboBox CmbGrupo 
          Height          =   315
-         Left            =   1140
+         Left            =   -73860
          TabIndex        =   3
          Top             =   885
          Width           =   4215
       End
       Begin VB.TextBox TxtDescricao 
          Height          =   315
-         Left            =   3270
+         Left            =   -71730
          TabIndex        =   2
          Top             =   480
          Width           =   5145
       End
       Begin VB.TextBox TxtCodBarra 
          Height          =   315
-         Left            =   1140
+         Left            =   -73860
          TabIndex        =   6
          Top             =   1290
          Width           =   1755
       End
       Begin VB.ComboBox CmbMoeda 
          Height          =   315
-         Left            =   3915
+         Left            =   -71085
          TabIndex        =   7
          Top             =   1275
          Width           =   1980
@@ -502,7 +502,7 @@ Begin VB.Form FrmProdutos
       Begin VB.Frame Frame1 
          Caption         =   "Ativo ? "
          Height          =   615
-         Left            =   6990
+         Left            =   -68010
          TabIndex        =   19
          Top             =   855
          Width           =   1425
@@ -529,7 +529,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Estoque Minimo:"
          Height          =   195
-         Left            =   2145
+         Left            =   -72855
          TabIndex        =   43
          Top             =   3060
          Width           =   1170
@@ -538,7 +538,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Estoque Atual:"
          Height          =   195
-         Left            =   210
+         Left            =   -74790
          TabIndex        =   42
          Top             =   3060
          Width           =   1035
@@ -546,7 +546,7 @@ Begin VB.Form FrmProdutos
       Begin VB.Label Label16 
          Caption         =   "Ultima Venda"
          Height          =   195
-         Left            =   6525
+         Left            =   -68475
          TabIndex        =   36
          Top             =   3060
          Width           =   1065
@@ -555,7 +555,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Ultima compra"
          Height          =   195
-         Left            =   4245
+         Left            =   -70755
          TabIndex        =   35
          Top             =   3060
          Width           =   1005
@@ -564,7 +564,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Código:"
          Height          =   195
-         Left            =   420
+         Left            =   -74580
          TabIndex        =   25
          Top             =   540
          Width           =   540
@@ -573,7 +573,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Grupo:"
          Height          =   195
-         Left            =   540
+         Left            =   -74460
          TabIndex        =   24
          Top             =   945
          Width           =   480
@@ -581,7 +581,7 @@ Begin VB.Form FrmProdutos
       Begin VB.Label Label3 
          Caption         =   "Descrição:"
          Height          =   255
-         Left            =   2355
+         Left            =   -72645
          TabIndex        =   23
          Top             =   510
          Width           =   795
@@ -590,7 +590,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Cod.Barra:"
          Height          =   195
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   22
          Top             =   1350
          Width           =   750
@@ -599,7 +599,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Moeda"
          Height          =   195
-         Left            =   3180
+         Left            =   -71820
          TabIndex        =   20
          Top             =   1335
          Width           =   495
@@ -648,8 +648,8 @@ Private Sub cmdAdd_Click()
    
    CmbGrupo.ListIndex = 0
    CmbMoeda.ListIndex = 0
-   TxtIndice.Text = Format(55#, "###,00")
-   TxtCodigo.Text = Format(Str(pnCodProd), "000000")
+   TxtIndice.text = Format(55#, "###,00")
+   TxtCodigo.text = Format(Str(pnCodProd), "000000")
    TxtCodigo.SetFocus
 End Sub
 
@@ -659,7 +659,7 @@ Private Sub cmdDelete_Click()
     'this may produce an error if you delete the last
     'record or the only record in the recordset
     If MsgBox("Deseja realmente apagar este Produto ? ", vbYesNo, "Atenção") = vbYes Then
-       gSql = "delete * from tab_produtos where codprod = '" & Me.TxtCodigo.Text & "'"
+       gSql = "delete * from tab_produtos where codprod = '" & Me.TxtCodigo.text & "'"
        ConDb.Execute gSql
        On Error GoTo 0
    
@@ -727,7 +727,7 @@ Private Sub cmdUpdate_Click()
    'Dim lcCodgrupo, lcCodfor, lcCodmoeda As String
    
    'pRsProd.Close
-   gSql = "select codgrupo,descricao FROM tab_grupos where descricao = '" & Me.CmbGrupo.Text & "'"
+   gSql = "select codgrupo,descricao FROM tab_grupos where descricao = '" & Me.CmbGrupo.text & "'"
    gRs.Open gSql, ConDb, adOpenKeyset
    If gRs.BOF And gRs.EOF Then
       MsgBox "Grupo não cadastrado.", vbOKOnly, "Atenção"
@@ -739,17 +739,17 @@ Private Sub cmdUpdate_Click()
    gRs.Close
 
    '---> Os fornecedores desse produto -> Primeiro apaga
-   gSql = "DELETE  FROM sa4_prf where prf_prd = '" & Me.TxtCodigo.Text & "'"
+   gSql = "DELETE  FROM sa4_prf where prf_prd = '" & Me.TxtCodigo.text & "'"
    ConDb.Execute gSql
    
    '*---> Agora inclue
    For i = 1 To Me.MSFlxGridaux.Rows - 1
        MSFlxGridaux.Col = 0
        MSFlxGridaux.Row = i
-       If Len(MSFlxGridaux.Text) > 0 Then
+       If Len(MSFlxGridaux.text) > 0 Then
           gSql = "INSERT INTO sa4_prf (prf_prd,prf_for) "
-          gSql = gSql & " VALUES ('" & Me.TxtCodigo.Text & "','"
-          gSql = gSql & MSFlxGridaux.Text & "')"
+          gSql = gSql & " VALUES ('" & Me.TxtCodigo.text & "','"
+          gSql = gSql & MSFlxGridaux.text & "')"
           ConDb.Execute gSql
        End If
    Next
@@ -760,7 +760,7 @@ Private Sub cmdUpdate_Click()
       CmbMoeda.SetFocus
       Exit Sub
    End If
-   gSql = "select codigo,nome FROM cadmoe where nome = '" & Me.CmbMoeda.Text & "'"
+   gSql = "select codigo,nome FROM cadmoe where nome = '" & Me.CmbMoeda.text & "'"
    gRs.Open gSql, ConDb, adOpenKeyset
    If gRs.BOF And gRs.EOF Then
       MsgBox "Não existem moedas no cadastro. Favor cadastrar", vbOKOnly, "Atenção"
@@ -778,28 +778,28 @@ Private Sub cmdUpdate_Click()
    If lIncluir Then
       suIncluir_Produto
    Else
-      gSql = "UPDATE tab_produtos SET descricao = '" & Me.TxtDescricao.Text & "',"
+      gSql = "UPDATE tab_produtos SET descricao = '" & Me.TxtDescricao.text & "',"
       gSql = gSql & "codgrupo = " & lcCodgrupo & ","
-      gSql = gSql & "codbar = '" & IIf(Len(Me.TxtCodBarra.Text) = 0, " ", Me.TxtCodBarra.Text) & "',"
+      gSql = gSql & "codbar = '" & IIf(Len(Me.TxtCodBarra.text) = 0, " ", Me.TxtCodBarra.text) & "',"
       gSql = gSql & "codigo_m = " & lcCodmoeda & ","
       gSql = gSql & "ativo = " & IIf(Me.Optsim(1) = True, True, False) & ","
-      gSql = gSql & "estatual = " & Val(Me.TxtEstatual.Text) & ","
-      gSql = gSql & "minimo = " & Val(Me.TxtEstminimo.Text) & ","
-      gSql = gSql & "precocusto = " & Replace(IIf(Len(Me.TxtPcocusto.Text) = 0, 0, Me.TxtPcocusto.Text), ",", ".") & ","
-      gSql = gSql & "indlucro = " & Replace(IIf(Len(Me.TxtIndice.Text) = 0, 0, Me.TxtIndice.Text), ",", ".") & ","
-      gSql = gSql & "prevenda1 = " & Replace(IIf(Len(Me.TxtPrevenda1.Text) = 0, 0, Me.TxtPrevenda1.Text), ",", ".") & ","
-      gSql = gSql & "prevenda2 = " & Replace(IIf(Len(Me.TxtPreVenda2.Text) = 0, 0, Me.TxtPreVenda2.Text), ",", ".") & ","
-      gSql = gSql & "prevenda3 = " & Replace(IIf(Len(Me.TxtPrevenda3.Text) = 0, 0, Me.TxtPrevenda3.Text), ",", ".") & ","
-      gSql = gSql & "prevenda4 = " & Replace(IIf(Len(Me.TxtPrevenda4.Text) = 0, 0, Me.TxtPrevenda4.Text), ",", ".") & ","
-      gSql = gSql & "prevenda5 = " & Replace(IIf(Len(Me.TxtPreVenda5.Text) = 0, 0, Me.TxtPreVenda5.Text), ",", ".") & ","
-      If Me.TxtUltCompra.Text <> "" Then
-         gSql = gSql & "dtultcomp = Cdate('" & Me.TxtUltCompra.Text & "')"
+      gSql = gSql & "estatual = " & Val(Me.TxtEstatual.text) & ","
+      gSql = gSql & "minimo = " & Val(Me.TxtEstminimo.text) & ","
+      gSql = gSql & "precocusto = " & Replace(IIf(Len(Me.TxtPcocusto.text) = 0, 0, Me.TxtPcocusto.text), ",", ".") & ","
+      gSql = gSql & "indlucro = " & Replace(IIf(Len(Me.TxtIndice.text) = 0, 0, Me.TxtIndice.text), ",", ".") & ","
+      gSql = gSql & "prevenda1 = " & Replace(IIf(Len(Me.TxtPrevenda1.text) = 0, 0, Me.TxtPrevenda1.text), ",", ".") & ","
+      gSql = gSql & "prevenda2 = " & Replace(IIf(Len(Me.TxtPreVenda2.text) = 0, 0, Me.TxtPreVenda2.text), ",", ".") & ","
+      gSql = gSql & "prevenda3 = " & Replace(IIf(Len(Me.TxtPrevenda3.text) = 0, 0, Me.TxtPrevenda3.text), ",", ".") & ","
+      gSql = gSql & "prevenda4 = " & Replace(IIf(Len(Me.TxtPrevenda4.text) = 0, 0, Me.TxtPrevenda4.text), ",", ".") & ","
+      gSql = gSql & "prevenda5 = " & Replace(IIf(Len(Me.TxtPreVenda5.text) = 0, 0, Me.TxtPreVenda5.text), ",", ".") & ","
+      If Me.TxtUltCompra.text <> "" Then
+         gSql = gSql & "dtultcomp = Cdate('" & Me.TxtUltCompra.text & "')"
       Else
          gSql = gSql & "dtultcomp = NULL"
       End If
       'gSql = gSql & "dtultcomp = '" & Format(Me.TxtUltCompra.Text, "dd/mm/yyyy") & "'"
       gSql = gSql & " ,operador = '" & gOperador & "', datatual = Cdate('" & Date & "')"
-      gSql = gSql & " WHERE codprod = '" & Me.TxtCodigo.Text & "'"
+      gSql = gSql & " WHERE codprod = '" & Me.TxtCodigo.text & "'"
       ConDb.Execute gSql
       
    End If
@@ -871,7 +871,7 @@ Private Sub Form_Activate()
 End Sub
 
 Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
-  If KeyCode = vbKeyReturn Then SendKeys "{TAB}"
+  If KeyCode = vbKeyReturn Then Sendkeys "{TAB}"
 End Sub
 
 Private Sub Form_Load()
@@ -885,8 +885,8 @@ Private Sub suAchaFornece()
    Me.MSFlexGrdProd.Col = 0
    gSql = "select sa4_prf.prf_for as codfor,tab_fornece.nome"
    gSql = gSql & " FROM sa4_prf,tab_fornece "
-   gSql = gSql & " Where sa4_prf.prf_prd = '" & Me.TxtCodigo.Text & "'"
-   gSql = gSql & " AND tab_fornece.codfor = Val(sa4_prf.prf_for)"
+   gSql = gSql & " Where sa4_prf.prf_prd = " & Me.TxtCodigo.text
+   gSql = gSql & " AND tab_fornece.codfor = sa4_prf.prf_for"
    gRs.Open gSql, ConDb, adOpenKeyset
       
    MsflxgridForne.Rows = 1
@@ -899,8 +899,8 @@ Private Sub suAchaFornece()
       Do While Not gRs.EOF
         MsflxgridForne.Rows = MsflxgridForne.Rows + 1
         MsflxgridForne.Row = MsflxgridForne.Rows - 1
-        Me.MsflxgridForne.Col = 0: Me.MsflxgridForne.Text = f_nulo(gRs!codfor, "0")
-        Me.MsflxgridForne.Col = 1: Me.MsflxgridForne.Text = f_nulo(gRs!nome, "Nao Cadastrado")
+        Me.MsflxgridForne.Col = 0: Me.MsflxgridForne.text = f_nulo(gRs!codfor, "0")
+        Me.MsflxgridForne.Col = 1: Me.MsflxgridForne.text = f_nulo(gRs!nome, "Nao Cadastrado")
         gRs.MoveNext
         
       Loop
@@ -921,7 +921,7 @@ Private Sub suGridForneceEspecifico()
    For i = 1 To MsflxgridForne.Rows - 1
       MsflxgridForne.Row = i
       MsflxgridForne.Col = 0
-      gSql = "SELECT * FROM SA4_PRF where prf_for =  '" & Format(MsflxgridForne.Text, "000000") & "'"
+      gSql = "SELECT * FROM SA4_PRF where prf_for =  '" & Format(MsflxgridForne.text, "000000") & "'"
       gSql = gSql & " AND prf_prd = '" & Me.TxtCodigo & "'"
       gRs.Open gSql, ConDb, adOpenKeyset
    
@@ -931,7 +931,7 @@ Private Sub suGridForneceEspecifico()
          MsflxgridForne.Col = 0:   MsflxgridForne.CellBackColor = vbYellow
          MSFlxGridaux.Rows = MSFlxGridaux.Rows + 1
          MSFlxGridaux.Row = MSFlxGridaux.Rows - 1
-         MSFlxGridaux.AddItem MsflxgridForne.Text
+         MSFlxGridaux.AddItem MsflxgridForne.text
          
          MsflxgridForne.Col = 1:   MsflxgridForne.CellBackColor = vbYellow
          
@@ -955,8 +955,8 @@ Private Sub suPreencheGridFornece()
       Do While Not gRs.EOF
          MsflxgridForne.Rows = MsflxgridForne.Rows + 1
          MsflxgridForne.Row = MsflxgridForne.Rows - 1
-         Me.MsflxgridForne.Col = 0: Me.MsflxgridForne.Text = f_nulo(gRs!codfor, "0")
-         Me.MsflxgridForne.Col = 1: Me.MsflxgridForne.Text = f_nulo(gRs!nome, "Nao Cadastrado")
+         Me.MsflxgridForne.Col = 0: Me.MsflxgridForne.text = f_nulo(gRs!codfor, "0")
+         Me.MsflxgridForne.Col = 1: Me.MsflxgridForne.text = f_nulo(gRs!nome, "Nao Cadastrado")
          gRs.MoveNext
       Loop
       MsflxgridForne.FixedRows = 1
@@ -1021,22 +1021,22 @@ Private Sub Carrega_Grid_prod()
         MSFlexGrdProd.Rows = MSFlexGrdProd.Rows + 1
         
         MSFlexGrdProd.Row = MSFlexGrdProd.Rows - 1
-        MSFlexGrdProd.Col = 0: MSFlexGrdProd.Text = "" & !codprod
-        MSFlexGrdProd.Col = 1: MSFlexGrdProd.Text = "" & !desprod
-        MSFlexGrdProd.Col = 2: MSFlexGrdProd.Text = "" & !nome_grupo
-        MSFlexGrdProd.Col = 3: MSFlexGrdProd.Text = f_nulo(!estinicial, 0)
-        MSFlexGrdProd.Col = 4: MSFlexGrdProd.Text = f_nulo(!estatual, 0)
-        MSFlexGrdProd.Col = 5: MSFlexGrdProd.Text = f_nulo(!minimo, 0)
-        MSFlexGrdProd.Col = 6: MSFlexGrdProd.Text = Format(f_nulo(!precocusto, 0), "###,###,##0.00")
-        MSFlexGrdProd.Col = 7: MSFlexGrdProd.Text = Format(f_nulo(!indlucro, 0), "##0.00")
-        MSFlexGrdProd.Col = 8: MSFlexGrdProd.Text = Format(f_nulo(!prevenda1, 0), "###,###,##0.00")
-        MSFlexGrdProd.Col = 9: MSFlexGrdProd.Text = Format(f_nulo(!prevenda2, 0), "###,###,##0.00")
-        MSFlexGrdProd.Col = 10: MSFlexGrdProd.Text = Format(f_nulo(!prevenda3, 0), "###,###,##0.00")
-        MSFlexGrdProd.Col = 11: MSFlexGrdProd.Text = Format(f_nulo(!prevenda4, 0), "###,###,##0.00")
-        MSFlexGrdProd.Col = 12: MSFlexGrdProd.Text = Format(f_nulo(!prevenda5, 0), "###,###,##0.00")
-        MSFlexGrdProd.Col = 13: MSFlexGrdProd.Text = IIf(IsNull(!dtultcomp), Format("", "dd/mm/yyyy"), !dtultcomp)
-        MSFlexGrdProd.Col = 14: MSFlexGrdProd.Text = IIf(IsNull(!dtultvenda), Format("", "dd/mm/yyyy"), !dtultvenda)
-        MSFlexGrdProd.Col = 15: MSFlexGrdProd.Text = "" & !codigo_m
+        MSFlexGrdProd.Col = 0: MSFlexGrdProd.text = "" & !codprod
+        MSFlexGrdProd.Col = 1: MSFlexGrdProd.text = "" & !desprod
+        MSFlexGrdProd.Col = 2: MSFlexGrdProd.text = "" & !nome_grupo
+        MSFlexGrdProd.Col = 3: MSFlexGrdProd.text = f_nulo(!estinicial, 0)
+        MSFlexGrdProd.Col = 4: MSFlexGrdProd.text = f_nulo(!estatual, 0)
+        MSFlexGrdProd.Col = 5: MSFlexGrdProd.text = f_nulo(!minimo, 0)
+        MSFlexGrdProd.Col = 6: MSFlexGrdProd.text = Format(f_nulo(!precocusto, 0), "###,###,##0.00")
+        MSFlexGrdProd.Col = 7: MSFlexGrdProd.text = Format(f_nulo(!indlucro, 0), "##0.00")
+        MSFlexGrdProd.Col = 8: MSFlexGrdProd.text = Format(f_nulo(!prevenda1, 0), "###,###,##0.00")
+        MSFlexGrdProd.Col = 9: MSFlexGrdProd.text = Format(f_nulo(!prevenda2, 0), "###,###,##0.00")
+        MSFlexGrdProd.Col = 10: MSFlexGrdProd.text = Format(f_nulo(!prevenda3, 0), "###,###,##0.00")
+        MSFlexGrdProd.Col = 11: MSFlexGrdProd.text = Format(f_nulo(!prevenda4, 0), "###,###,##0.00")
+        MSFlexGrdProd.Col = 12: MSFlexGrdProd.text = Format(f_nulo(!prevenda5, 0), "###,###,##0.00")
+        MSFlexGrdProd.Col = 13: MSFlexGrdProd.text = IIf(IsNull(!dtultcomp), Format("", "dd/mm/yyyy"), !dtultcomp)
+        MSFlexGrdProd.Col = 14: MSFlexGrdProd.text = IIf(IsNull(!dtultvenda), Format("", "dd/mm/yyyy"), !dtultvenda)
+        MSFlexGrdProd.Col = 15: MSFlexGrdProd.text = "" & !codigo_m
         
         .MoveNext
          
@@ -1079,9 +1079,9 @@ Private Sub Carrega_tela()
    limpa_tela Me
    'Carrega a tela com os dados do registro
    Me.MSFlexGrdProd.Col = 0
-   Me.TxtCodigo.Text = Me.MSFlexGrdProd.Text
+   Me.TxtCodigo.text = Me.MSFlexGrdProd.text
    Me.MSFlexGrdProd.Col = 1
-   Me.TxtDescricao.Text = Me.MSFlexGrdProd.Text
+   Me.TxtDescricao.text = Me.MSFlexGrdProd.text
    
    '---> Acha os Fornecedores
    suAchaFornece
@@ -1090,7 +1090,7 @@ Private Sub Carrega_tela()
    Me.MSFlexGrdProd.Col = 2
    gSql = "select codgrupo,descricao "
    gSql = gSql & " FROM tab_grupos "
-   gSql = gSql & " Where descricao = '" & Me.MSFlexGrdProd.Text & "'"
+   gSql = gSql & " Where descricao = '" & Me.MSFlexGrdProd.text & "'"
    gRs.Open gSql, ConDb, adOpenKeyset
    If Not gRs.EOF And Not gRs.BOF Then
       For i = 0 To CmbGrupo.ListCount - 1
@@ -1108,7 +1108,7 @@ Private Sub Carrega_tela()
    Me.MSFlexGrdProd.Col = Me.MSFlexGrdProd.Cols - 1
    gSql = "select codigo,nome "
    gSql = gSql & " FROM cadmoe "
-   gSql = gSql & " Where cadmoe.codigo = " & Val(Me.MSFlexGrdProd.Text)
+   gSql = gSql & " Where cadmoe.codigo = " & Val(Me.MSFlexGrdProd.text)
    gRs.Open gSql, ConDb, adOpenKeyset
    If Not gRs.EOF And Not gRs.BOF Then
       For i = 0 To CmbMoeda.ListCount
@@ -1126,10 +1126,10 @@ Private Sub Carrega_tela()
    Desabilita Me
    gSql = "select * "
    gSql = gSql & " FROM tab_produtos"
-   gSql = gSql & " Where tab_produtos.codprod = '" & Me.TxtCodigo.Text & "'"
+   gSql = gSql & " Where tab_produtos.codprod = '" & Me.TxtCodigo.text & "'"
    pRsProd.Open gSql, ConDb, adOpenKeyset
    If Not pRsProd.EOF And Not pRsProd.BOF Then
-      Me.TxtCodBarra.Text = "" & pRsProd!codbar
+      Me.TxtCodBarra.text = "" & pRsProd!codbar
       If pRsProd!ativo = "S" Then
          Me.Optsim.item(1).Value = 1
          Me.OptNao.item(1).Value = 0
@@ -1138,17 +1138,17 @@ Private Sub Carrega_tela()
          Me.OptNao.item(1).Value = 1
       End If
       'Me.TxtEstinicial.Text = IIf(IsNull(pRsProd!estinicial), 0, pRsProd!estinicial)
-      Me.TxtEstatual.Text = IIf(IsNull(pRsProd!estatual), 0, pRsProd!estatual)
-      Me.TxtEstminimo.Text = IIf(IsNull(pRsProd!minimo), 0, pRsProd!minimo)
-      Me.TxtPcocusto.Text = Format(IIf(IsNull(pRsProd!precocusto), 0, pRsProd!precocusto), "###,###,##0.00")
-      Me.TxtIndice.Text = Format(IIf(IsNull(pRsProd!indlucro), 0, pRsProd!indlucro), "##0.00")
-      Me.TxtPrevenda1.Text = Format(IIf(IsNull(pRsProd!prevenda1), 0, pRsProd!prevenda1), "###,###,##0.00")
-      Me.TxtPreVenda2.Text = Format(IIf(IsNull(pRsProd!prevenda2), 0, pRsProd!prevenda2), "###,###,##0.00")
-      Me.TxtPrevenda3.Text = Format(IIf(IsNull(pRsProd!prevenda3), 0, pRsProd!prevenda1), "###,###,##0.00")
-      Me.TxtPrevenda4.Text = Format(IIf(IsNull(pRsProd!prevenda4), 0, pRsProd!prevenda2), "###,###,##0.00")
-      Me.TxtPreVenda5.Text = Format(IIf(IsNull(pRsProd!prevenda5), 0, pRsProd!prevenda1), "###,###,##0.00")
-      Me.TxtUltVenda.Text = "" & pRsProd!dtultvenda
-      Me.TxtUltCompra.Text = "" & pRsProd!dtultcomp
+      Me.TxtEstatual.text = IIf(IsNull(pRsProd!estatual), 0, pRsProd!estatual)
+      Me.TxtEstminimo.text = IIf(IsNull(pRsProd!minimo), 0, pRsProd!minimo)
+      Me.TxtPcocusto.text = Format(IIf(IsNull(pRsProd!precocusto), 0, pRsProd!precocusto), "###,###,##0.00")
+      Me.TxtIndice.text = Format(IIf(IsNull(pRsProd!indlucro), 0, pRsProd!indlucro), "##0.00")
+      Me.TxtPrevenda1.text = Format(IIf(IsNull(pRsProd!prevenda1), 0, pRsProd!prevenda1), "###,###,##0.00")
+      Me.TxtPreVenda2.text = Format(IIf(IsNull(pRsProd!prevenda2), 0, pRsProd!prevenda2), "###,###,##0.00")
+      Me.TxtPrevenda3.text = Format(IIf(IsNull(pRsProd!prevenda3), 0, pRsProd!prevenda1), "###,###,##0.00")
+      Me.TxtPrevenda4.text = Format(IIf(IsNull(pRsProd!prevenda4), 0, pRsProd!prevenda2), "###,###,##0.00")
+      Me.TxtPreVenda5.text = Format(IIf(IsNull(pRsProd!prevenda5), 0, pRsProd!prevenda1), "###,###,##0.00")
+      Me.TxtUltVenda.text = "" & pRsProd!dtultvenda
+      Me.TxtUltCompra.text = "" & pRsProd!dtultcomp
    Else
       MsgBox "Erro grave. Produto nao encontrado ", vbOKOnly, "Atenção"
       Unload Me
@@ -1221,7 +1221,7 @@ Jatem = False
    MSFlxGridaux.Col = 0
    MsflxgridForne.Col = 0
    For i = 1 To MSFlxGridaux.Rows - 1
-       If MsflxgridForne.Text = MSFlxGridaux.Text Then
+       If MsflxgridForne.text = MSFlxGridaux.text Then
           Jatem = True
           Exit For
        End If
@@ -1229,7 +1229,7 @@ Jatem = False
    If Not Jatem Then
       MSFlxGridaux.Rows = MSFlxGridaux.Rows + 1
       MSFlxGridaux.Row = MSFlxGridaux.Rows - 1
-      MSFlxGridaux.Text = MsflxgridForne.Text
+      MSFlxGridaux.text = MsflxgridForne.text
       MSFlxGridaux.Refresh
    End If
      
@@ -1247,28 +1247,28 @@ Private Sub suIncluir_Produto()
    gSql = gSql & " codbar, codigo_m, ativo, estatual, minimo,"
    gSql = gSql & "precocusto, indlucro,prevenda1, prevenda2, prevenda3,"
    gSql = gSql & "prevenda4,prevenda5,dtultcomp,dtultvenda, operador, datatual ) "
-   gSql = gSql & "VALUES ('" & Me.TxtCodigo.Text & "','"
-   gSql = gSql & Me.TxtDescricao.Text & "',"
+   gSql = gSql & "VALUES ('" & Me.TxtCodigo.text & "','"
+   gSql = gSql & Me.TxtDescricao.text & "',"
    gSql = gSql & lcCodgrupo & ",'"
-   gSql = gSql & Me.TxtCodBarra.Text & "',"
+   gSql = gSql & Me.TxtCodBarra.text & "',"
    gSql = gSql & lcCodmoeda & ","
    gSql = gSql & IIf(Me.Optsim(1) = True, True, False) & ","
-   gSql = gSql & Val(Me.TxtEstatual.Text) & ","
-   gSql = gSql & Val(Me.TxtEstminimo.Text) & ","
-   gSql = gSql & Replace(IIf(Len(Me.TxtPcocusto.Text) = 0, 0, Me.TxtPcocusto.Text), ",", ".") & ","
-   gSql = gSql & Replace(IIf(Len(Me.TxtIndice.Text) = 0, 0, Me.TxtIndice.Text), ",", ".") & ","
-   gSql = gSql & Replace(IIf(Len(Me.TxtPrevenda1.Text) = 0, 0, Me.TxtPrevenda1.Text), ",", ".") & ","
-   gSql = gSql & Replace(IIf(Len(Me.TxtPreVenda2.Text) = 0, 0, Me.TxtPreVenda2.Text), ",", ".") & ","
-   gSql = gSql & Replace(IIf(Len(Me.TxtPrevenda3.Text) = 0, 0, Me.TxtPrevenda3.Text), ",", ".") & ","
-   gSql = gSql & Replace(IIf(Len(Me.TxtPrevenda4.Text) = 0, 0, Me.TxtPrevenda4.Text), ",", ".") & ","
-   gSql = gSql & Replace(IIf(Len(Me.TxtPreVenda5.Text) = 0, 0, Me.TxtPreVenda5.Text), ",", ".") & ","
-   If Me.TxtUltCompra.Text <> "" Then
-      gSql = gSql & "'" & CDate(Me.TxtUltCompra.Text) & "',"
+   gSql = gSql & Val(Me.TxtEstatual.text) & ","
+   gSql = gSql & Val(Me.TxtEstminimo.text) & ","
+   gSql = gSql & Replace(IIf(Len(Me.TxtPcocusto.text) = 0, 0, Me.TxtPcocusto.text), ",", ".") & ","
+   gSql = gSql & Replace(IIf(Len(Me.TxtIndice.text) = 0, 0, Me.TxtIndice.text), ",", ".") & ","
+   gSql = gSql & Replace(IIf(Len(Me.TxtPrevenda1.text) = 0, 0, Me.TxtPrevenda1.text), ",", ".") & ","
+   gSql = gSql & Replace(IIf(Len(Me.TxtPreVenda2.text) = 0, 0, Me.TxtPreVenda2.text), ",", ".") & ","
+   gSql = gSql & Replace(IIf(Len(Me.TxtPrevenda3.text) = 0, 0, Me.TxtPrevenda3.text), ",", ".") & ","
+   gSql = gSql & Replace(IIf(Len(Me.TxtPrevenda4.text) = 0, 0, Me.TxtPrevenda4.text), ",", ".") & ","
+   gSql = gSql & Replace(IIf(Len(Me.TxtPreVenda5.text) = 0, 0, Me.TxtPreVenda5.text), ",", ".") & ","
+   If Me.TxtUltCompra.text <> "" Then
+      gSql = gSql & "'" & CDate(Me.TxtUltCompra.text) & "',"
    Else
       gSql = gSql & "NULL,"
    End If
-   If Me.TxtUltVenda.Text <> "" Then
-      gSql = gSql & "'" & CDate(Me.TxtUltVenda.Text) & "',"
+   If Me.TxtUltVenda.text <> "" Then
+      gSql = gSql & "'" & CDate(Me.TxtUltVenda.text) & "',"
    Else
       gSql = gSql & "NULL,"
    End If
@@ -1282,7 +1282,7 @@ End Sub
 Private Sub TxtEstatual_GotFocus()
  With TxtEstatual
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -1291,7 +1291,7 @@ End Sub
 Private Sub TxtEstminimo_GotFocus()
  With TxtEstminimo
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -1299,87 +1299,87 @@ End Sub
 Private Sub TxtIndice_GotFocus()
  With TxtIndice
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 
 End Sub
 
 Private Sub TxtIndice_LostFocus()
-    TxtIndice.Text = Format(TxtIndice.Text, "###,###,##0.00")
-    TxtPrevenda1.Text = Format(Val(TxtPcocusto.Text) + (Val(TxtPcocusto.Text) * Val(TxtIndice.Text) / 100), "###,###,##0.00")
+    TxtIndice.text = Format(TxtIndice.text, "###,###,##0.00")
+    TxtPrevenda1.text = Format(Val(TxtPcocusto.text) + (Val(TxtPcocusto.text) * Val(TxtIndice.text) / 100), "###,###,##0.00")
 End Sub
 
 Private Sub TxtPcocusto_GotFocus()
  With TxtPcocusto
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
 
 Private Sub TxtPcocusto_LostFocus()
-    TxtPcocusto.Text = Format(TxtPcocusto.Text, "###,###,##0.00")
+    TxtPcocusto.text = Format(TxtPcocusto.text, "###,###,##0.00")
 End Sub
 
 Private Sub TxtPrevenda1_GotFocus()
  With TxtPrevenda1
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
 
 Private Sub TxtPrevenda1_LostFocus()
-   TxtPrevenda1.Text = Format(TxtPrevenda1.Text, "#0.00")
+   TxtPrevenda1.text = Format(TxtPrevenda1.text, "#0.00")
 End Sub
 
 Private Sub TxtPrevenda2_GotFocus()
  With TxtPreVenda2
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
 
 Private Sub TxtPrevenda2_LostFocus()
-   TxtPreVenda2.Text = Format(TxtPreVenda2.Text, "#0.00")
+   TxtPreVenda2.text = Format(TxtPreVenda2.text, "#0.00")
 End Sub
 
 Private Sub TxtPrevenda3_GotFocus()
  With TxtPrevenda3
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
 
 Private Sub TxtPrevenda3_LostFocus()
-   TxtPrevenda3.Text = Format(TxtPrevenda3.Text, "#0.00")
+   TxtPrevenda3.text = Format(TxtPrevenda3.text, "#0.00")
 End Sub
 
 Private Sub TxtPrevenda4_GotFocus()
  With TxtPrevenda4
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
 
 Private Sub TxtPrevenda4_LostFocus()
-   TxtPrevenda4.Text = Format(TxtPrevenda4.Text, "#0.00")
+   TxtPrevenda4.text = Format(TxtPrevenda4.text, "#0.00")
 End Sub
 
 Private Sub TxtPrevenda5_GotFocus()
  With TxtPreVenda5
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
 
 Private Sub TxtPrevenda5_LostFocus()
-   TxtPreVenda5.Text = Format(TxtPreVenda5.Text, "#0.00")
+   TxtPreVenda5.text = Format(TxtPreVenda5.text, "#0.00")
 End Sub
 
 
