@@ -438,6 +438,7 @@ Dim pRsUnidade As New ADODB.Recordset
 Dim prsCusto As New ADODB.Recordset
 Dim prsEstoque As New ADODB.Recordset
 Dim prsPrevisao As New ADODB.Recordset
+Dim prsCodbarra As New ADODB.Recordset
 Private ControlVisible As Boolean     ' Se o controle esta visivel ou nao
 Private LastRow As Long               ' Ultima linha em que se editou
 Private LastCol As Long               ' ultima coluna em que se editou
@@ -763,9 +764,13 @@ Private Sub Form_Load()
      CboClientes.ListIndex = 0
      
      Call Abre_Le_rst_Produtos
+     
+     Carrega_combo_Produtos
+     
      CboProdutos.ListIndex = 0
      TxtQtde.text = 1
-     
+        
+   
      Call Abre_Le_rst_tipovend
      CboTipovenda.ListIndex = 0
      'CboClientes.SetFocus
@@ -937,14 +942,23 @@ Private Sub txtCodbar_LostFocus()
          Exit Sub
       End If
    End If
-   Dim prsCodbarra As Recordset
+   
    gSql = "select codbar,codprod,descricao,prevenda1,prevenda2,prevenda3,prevenda4,prevenda5 "
    gSql = gSql & "FROM tab_produtos "
-   gSql = gSql & " where codbar =  " & txtCodbar.text
+   gSql = gSql & " where codbar = '" & txtCodbar.text & "'"
    prsCodbarra.Open gSql, ConDb, adOpenKeyset
-   
-   Carrega_combo_Produtos
+      
+   ' ID vindo do banco de dados
+
+   For i = 0 To CboProdutos.ListCount - 1
+       If CboProdutos.ItemData(i) = prsCodbarra.codprod Then
+          CboProdutos.ListIndex = i
+          Exit For
+       End If
+   Next i
+    
    prsCodbarra.Close
+   
    Call CmdAddItem_Click
    ' pcCodprod = Format(CboProdutos.ItemData(CboProdutos.ListIndex), "000000")
 End Sub
