@@ -67,6 +67,7 @@ Begin VB.MDIForm frmMain
          NumPanels       =   1
          BeginProperty Panel1 {0713E89F-850A-101B-AFC0-4210102A8DA7} 
             TextSave        =   ""
+            Key             =   ""
             Object.Tag             =   ""
          EndProperty
       EndProperty
@@ -142,9 +143,6 @@ Begin VB.MDIForm frmMain
       End
       Begin VB.Menu MnOrca 
          Caption         =   "Orçamentos"
-      End
-      Begin VB.Menu mnPedBaixa 
-         Caption         =   "Pedidos Atendidos"
       End
       Begin VB.Menu mnCancvenda 
          Caption         =   "Cancelar Vendas"

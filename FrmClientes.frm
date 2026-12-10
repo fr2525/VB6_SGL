@@ -725,7 +725,12 @@ End Sub
 
 Private Sub cmdUpdate_Click()
    
-   gRs.Close
+   If Not gRs Is Nothing Then
+       If (gRs.State And adStateOpen) = adStateOpen Then
+           gRs.Close
+       End If
+   End If
+
    If lIncluir Then
       gSql = "SELECT nome,cgccpf from tab_clientes WHERE cgccpf = '" & Txtcgc_cpf.text & "'"
       prsCliente.Open gSql, ConDb, adOpenKeyset
@@ -1008,18 +1013,24 @@ Private Sub suInsert()
     If Me.TxtUltimaCompra.text <> "" Then
        gSql = gSql & "'" & CDate(Me.TxtUltimaCompra.text) & "','"
     Else
-       gSql = gSql & "NULL,'"
+       gSql = gSql & "NULL,"
     End If
-    gSql = gSql & Replace(Me.TxtLimite.text, ",", ".") & "','"
-    gSql = gSql & Replace(Me.TxtSaldo.text, ",", ".") & "','"
+    gSql = gSql & Replace(Me.TxtLimite.text, ",", ".") & ","
+    gSql = gSql & Replace(Me.TxtSaldo.text, ",", ".") & ",'"
     gSql = gSql & Me.TxtEndCobra.text & "','"
     gSql = gSql & Me.TxtBairCobra.text & "','"
     gSql = gSql & Me.TxtCidaCobra.text & "','"
     gSql = gSql & Me.TxtUFCobra.text & "','"
-    gSql = gSql & Me.TxtCepcobra.text & "','"
-    gSql = gSql & Me.ChkNegativo.Value & "','"
+    gSql = gSql & Me.TxtCepcobra.text & "',"
+    gSql = gSql & Me.ChkNegativo.Value & ",'"
     gSql = gSql & Me.TxtInsc_est.text & "','"
     gSql = gSql & gOperador & "',Cdate('" & Date & "'))"
+    
+    
+    'INSERT INTO tab_clientes (Nome,endereco,bairro,cidade,estado,CEP,CgcCpf,rg,telefone,celular,diaaniver,mesaniver,anoaniver,email,contato,limite,saldo,endcobra,baircobra,cidacobra,ufcobra,cepcobra
+    ',negativo,insc_est,operador,datatual)
+    'VALUES ('Teste','Rua do Centro','Centro','Curitiba','PR','10000-000','1223331111','','','','','','','fr2525@gmail.com','Contato',0,0,'','','','','',0,'','Master',Cdate('10/12/2026'))
+    
 
 End Sub
 

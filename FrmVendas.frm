@@ -526,6 +526,7 @@ Private Sub CmdAddItem_Click()
    
    pcCodprod = Format(CboProdutos.ItemData(CboProdutos.ListIndex), "000000")
    
+   Me.TxtSelecionado.text = CboPrecos.text
    Call suPegaUnidade
 
    pnQtdeA = Round(Val(TxtQtde.text) / pnUnidade, 0)
@@ -961,6 +962,8 @@ Private Sub txtCodbar_LostFocus()
    
    Call Carrega_combo_precos
    
+   TxtSelecionado.text = CboPrecos.text
+   
    Call CmdAddItem_Click
    ' pcCodprod = Format(CboProdutos.ItemData(CboProdutos.ListIndex), "000000")
 End Sub
@@ -1206,7 +1209,7 @@ Private Sub Carrega_combo_precos()
    
    gSql = "select prevenda1,prevenda2,prevenda3,prevenda4,prevenda5 "
    gSql = gSql & "FROM tab_produtos "
-   gSql = gSql & " WHERE codprod =  '" & Format(CboProdutos.ItemData(CboProdutos.ListIndex), "000000") & "'"
+   gSql = gSql & " WHERE codprod =  '" & CboProdutos.ItemData(CboProdutos.ListIndex) & "'"
    prsProduto.Open gSql, ConDb, adOpenKeyset
 
    CboPrecos.Clear

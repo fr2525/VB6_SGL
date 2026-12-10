@@ -21,17 +21,18 @@ Begin VB.Form FrmProdutos
       _ExtentY        =   11404
       _Version        =   393216
       Tabs            =   2
+      Tab             =   1
       TabsPerRow      =   2
       TabHeight       =   520
       TabCaption(0)   =   "Lista"
       TabPicture(0)   =   "FrmProdutos.frx":0000
-      Tab(0).ControlEnabled=   -1  'True
+      Tab(0).ControlEnabled=   0   'False
       Tab(0).Control(0)=   "MSFlexGrdProd"
       Tab(0).Control(0).Enabled=   0   'False
       Tab(0).ControlCount=   1
       TabCaption(1)   =   "Detalhe"
       TabPicture(1)   =   "FrmProdutos.frx":001C
-      Tab(1).ControlEnabled=   0   'False
+      Tab(1).ControlEnabled=   -1  'True
       Tab(1).Control(0)=   "Label6"
       Tab(1).Control(0).Enabled=   0   'False
       Tab(1).Control(1)=   "Label5"
@@ -81,7 +82,7 @@ Begin VB.Form FrmProdutos
       Tab(1).ControlCount=   23
       Begin MSFlexGridLib.MSFlexGrid MSFlxGridaux 
          Height          =   990
-         Left            =   -74865
+         Left            =   135
          TabIndex        =   46
          Top             =   5235
          Visible         =   0   'False
@@ -102,7 +103,7 @@ Begin VB.Form FrmProdutos
       Begin VB.Frame FraFornecedores 
          Caption         =   "Fornecedores"
          Height          =   1725
-         Left            =   -73500
+         Left            =   1500
          TabIndex        =   44
          Top             =   3645
          Width           =   6240
@@ -127,7 +128,7 @@ Begin VB.Form FrmProdutos
       Begin VB.TextBox TxtEstminimo 
          Alignment       =   1  'Right Justify
          Height          =   315
-         Left            =   -71595
+         Left            =   3405
          TabIndex        =   16
          Text            =   "0"
          Top             =   3015
@@ -136,7 +137,7 @@ Begin VB.Form FrmProdutos
       Begin VB.TextBox TxtEstatual 
          Alignment       =   1  'Right Justify
          Height          =   315
-         Left            =   -73665
+         Left            =   1335
          TabIndex        =   15
          Text            =   "0"
          Top             =   3015
@@ -154,7 +155,7 @@ Begin VB.Form FrmProdutos
          EndProperty
          Enabled         =   0   'False
          Height          =   315
-         Left            =   -67455
+         Left            =   7545
          TabIndex        =   18
          Text            =   "99/99/9999"
          Top             =   3015
@@ -172,7 +173,7 @@ Begin VB.Form FrmProdutos
          EndProperty
          Enabled         =   0   'False
          Height          =   315
-         Left            =   -69660
+         Left            =   5340
          TabIndex        =   17
          Text            =   "99/99/9999"
          Top             =   3015
@@ -180,7 +181,7 @@ Begin VB.Form FrmProdutos
       End
       Begin VB.Frame Frame4 
          Height          =   735
-         Left            =   -72825
+         Left            =   2175
          TabIndex        =   39
          Top             =   5460
          Width           =   4245
@@ -255,7 +256,7 @@ Begin VB.Form FrmProdutos
       End
       Begin MSFlexGridLib.MSFlexGrid MSFlexGrdProd 
          Height          =   5355
-         Left            =   195
+         Left            =   -74805
          TabIndex        =   38
          Top             =   750
          Width           =   8295
@@ -279,7 +280,7 @@ Begin VB.Form FrmProdutos
       Begin VB.Frame Frame3 
          Caption         =   "Preços: "
          Height          =   1245
-         Left            =   -74505
+         Left            =   495
          TabIndex        =   26
          Top             =   1665
          Width           =   7755
@@ -465,7 +466,7 @@ Begin VB.Form FrmProdutos
       End
       Begin VB.TextBox TxtCodigo 
          Height          =   285
-         Left            =   -73845
+         Left            =   1155
          MaxLength       =   6
          TabIndex        =   1
          Top             =   495
@@ -473,28 +474,28 @@ Begin VB.Form FrmProdutos
       End
       Begin VB.ComboBox CmbGrupo 
          Height          =   315
-         Left            =   -73860
+         Left            =   1140
          TabIndex        =   3
          Top             =   885
          Width           =   4215
       End
       Begin VB.TextBox TxtDescricao 
          Height          =   315
-         Left            =   -71730
+         Left            =   3270
          TabIndex        =   2
          Top             =   480
          Width           =   5145
       End
       Begin VB.TextBox TxtCodBarra 
          Height          =   315
-         Left            =   -73860
+         Left            =   1140
          TabIndex        =   6
          Top             =   1290
          Width           =   1755
       End
       Begin VB.ComboBox CmbMoeda 
          Height          =   315
-         Left            =   -71085
+         Left            =   3915
          TabIndex        =   7
          Top             =   1275
          Width           =   1980
@@ -502,7 +503,7 @@ Begin VB.Form FrmProdutos
       Begin VB.Frame Frame1 
          Caption         =   "Ativo ? "
          Height          =   615
-         Left            =   -68010
+         Left            =   6990
          TabIndex        =   19
          Top             =   855
          Width           =   1425
@@ -529,7 +530,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Estoque Minimo:"
          Height          =   195
-         Left            =   -72855
+         Left            =   2145
          TabIndex        =   43
          Top             =   3060
          Width           =   1170
@@ -538,7 +539,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Estoque Atual:"
          Height          =   195
-         Left            =   -74790
+         Left            =   210
          TabIndex        =   42
          Top             =   3060
          Width           =   1035
@@ -546,7 +547,7 @@ Begin VB.Form FrmProdutos
       Begin VB.Label Label16 
          Caption         =   "Ultima Venda"
          Height          =   195
-         Left            =   -68475
+         Left            =   6525
          TabIndex        =   36
          Top             =   3060
          Width           =   1065
@@ -555,7 +556,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Ultima compra"
          Height          =   195
-         Left            =   -70755
+         Left            =   4245
          TabIndex        =   35
          Top             =   3060
          Width           =   1005
@@ -564,7 +565,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Código:"
          Height          =   195
-         Left            =   -74580
+         Left            =   420
          TabIndex        =   25
          Top             =   540
          Width           =   540
@@ -573,7 +574,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Grupo:"
          Height          =   195
-         Left            =   -74460
+         Left            =   540
          TabIndex        =   24
          Top             =   945
          Width           =   480
@@ -581,7 +582,7 @@ Begin VB.Form FrmProdutos
       Begin VB.Label Label3 
          Caption         =   "Descrição:"
          Height          =   255
-         Left            =   -72645
+         Left            =   2355
          TabIndex        =   23
          Top             =   510
          Width           =   795
@@ -590,7 +591,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Cod.Barra:"
          Height          =   195
-         Left            =   -74760
+         Left            =   240
          TabIndex        =   22
          Top             =   1350
          Width           =   750
@@ -599,7 +600,7 @@ Begin VB.Form FrmProdutos
          AutoSize        =   -1  'True
          Caption         =   "Moeda"
          Height          =   195
-         Left            =   -71820
+         Left            =   3180
          TabIndex        =   20
          Top             =   1335
          Width           =   495
@@ -632,8 +633,10 @@ Private Sub cmdAdd_Click()
    
    gRs.Close
    
-   suPreencheGridFornece
-   suGridForneceEspecifico
+   'Limpa a grid de fornecedores
+   Me.MsflxgridForne.Clear
+   'suPreencheGridFornece
+   'suGridForneceEspecifico
    
    cmdAdd.Enabled = False
    cmdEditar.Enabled = False
@@ -644,7 +647,7 @@ Private Sub cmdAdd_Click()
    TxtUltCompra.Enabled = False
    TxtUltVenda.Enabled = False
    
-   Me.MsflxgridForne.Enabled = True
+   'Me.MsflxgridForne.Enabled = True
    
    CmbGrupo.ListIndex = 0
    CmbMoeda.ListIndex = 0
@@ -702,8 +705,8 @@ End Sub
 
 Private Sub cmdEditar_Click()
 
-   suPreencheGridFornece
-   suGridForneceEspecifico
+   'suPreencheGridFornece
+   'suGridForneceEspecifico
    
    Habilita Me
    cmdAdd.Enabled = False
@@ -739,7 +742,7 @@ Private Sub cmdUpdate_Click()
    gRs.Close
 
    '---> Os fornecedores desse produto -> Primeiro apaga
-   gSql = "DELETE  FROM sa4_prf where prf_prd = '" & Me.TxtCodigo.text & "'"
+   gSql = "DELETE  FROM sa4_prf where prf_prd = " & Me.TxtCodigo.text
    ConDb.Execute gSql
    
    '*---> Agora inclue
@@ -921,8 +924,8 @@ Private Sub suGridForneceEspecifico()
    For i = 1 To MsflxgridForne.Rows - 1
       MsflxgridForne.Row = i
       MsflxgridForne.Col = 0
-      gSql = "SELECT * FROM SA4_PRF where prf_for =  '" & Format(MsflxgridForne.text, "000000") & "'"
-      gSql = gSql & " AND prf_prd = '" & Me.TxtCodigo & "'"
+      gSql = "SELECT * FROM SA4_PRF where prf_for =  " & f_nulo(MsflxgridForne.text, 0)
+      gSql = gSql & " AND prf_prd = " & f_nulo(Me.TxtCodigo, 0)
       gRs.Open gSql, ConDb, adOpenKeyset
    
       If gRs.BOF And gRs.EOF Then
