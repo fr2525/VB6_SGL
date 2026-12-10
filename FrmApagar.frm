@@ -288,12 +288,12 @@ Private Sub Carrega_tela()
    With VaSpread1
       '.Row = 1
       '.Row = .ActiveRow
-      .Col = 0: TxtDuplicata.Text = .Text
-      .Col = 1: TxtNotafiscal.Text = .Text
+      .Col = 0: TxtDuplicata.text = .text
+      .Col = 1: TxtNotafiscal.text = .text
       .Col = 2
       gSql = "select tab_fornece.codfor "
       gSql = gSql & " FROM tab_fornece "
-      gSql = gSql & " Where tab_fornece.nome = '" & .Text & "'"
+      gSql = gSql & " Where tab_fornece.nome = '" & .text & "'"
       prsFornece.Open gSql, ConDb, adOpenKeyset
       If Not prsFornece.EOF And Not prsFornece.BOF Then
          For i = 0 To Cbofornecedor.ListCount - 1
@@ -306,11 +306,11 @@ Private Sub Carrega_tela()
          Cbofornecedor.ListIndex = -1
       End If
       prsFornece.Close
-      .Col = 3:  Me.MskEmissao.Text = .Text
-      .Col = 4:  Me.MskVencto.Text = .Text
-      .Col = 5:  Me.TxtValor.Text = Format(.Text, "###,##0.00")
-      .Col = 6:  Me.MskdtPagto.Text = f_nulo(.Text, "__/__/____")
-      .Col = 7:  Me.TxtValorPago.Text = Format(.Text, "###,##0.00")
+      .Col = 3:  Me.MskEmissao.text = .text
+      .Col = 4:  Me.MskVencto.text = .text
+      .Col = 5:  Me.TxtValor.text = Format(.text, "###,##0.00")
+      .Col = 6:  Me.MskdtPagto.text = f_nulo(.text, "__/__/____")
+      .Col = 7:  Me.TxtValorPago.text = Format(.text, "###,##0.00")
       .TopRow = .Row
    End With
 
@@ -323,21 +323,21 @@ Private Sub Carrega_Grid()
    For i = 1 To gRs.RecordCount
        VaSpread1.Row = i
        VaSpread1.Col = 0
-       VaSpread1.Text = gRs!duplicata
+       VaSpread1.text = gRs!duplicata
        VaSpread1.Col = 1
-       VaSpread1.Text = gRs!notafiscal
+       VaSpread1.text = gRs!notafiscal
        VaSpread1.Col = 2
-       VaSpread1.Text = gRs!nome
+       VaSpread1.text = gRs!nome
        VaSpread1.Col = 3
-       VaSpread1.Text = Format(gRs!datamov, "dd/mm/yyyy")
+       VaSpread1.text = Format(gRs!datamov, "dd/mm/yyyy")
        VaSpread1.Col = 4
-       VaSpread1.Text = Format(gRs!vencto, "dd/mm/yyyy")
+       VaSpread1.text = Format(gRs!vencto, "dd/mm/yyyy")
        VaSpread1.Col = 5
-       VaSpread1.Text = Format(f_nulo(gRs!Valor, 0), "###,##0.00")
+       VaSpread1.text = Format(f_nulo(gRs!Valor, 0), "###,##0.00")
        VaSpread1.Col = 6
-       VaSpread1.Text = Format(f_nulo(gRs!dtpagto, ""), "dd/mm/yyyy")
+       VaSpread1.text = Format(f_nulo(gRs!dtpagto, ""), "dd/mm/yyyy")
        VaSpread1.Col = 7
-       VaSpread1.Text = Format(f_nulo(gRs!valorpago, 0), "###,##0.00")
+       VaSpread1.text = Format(f_nulo(gRs!valorpago, 0), "###,##0.00")
        gRs.MoveNext
    Next
    VaSpread1.Row = 1
@@ -346,7 +346,7 @@ Private Sub Carrega_Grid()
 End Sub
 Private Sub Abre_Le_rst()
    gSql = "SELECT duplicata, notafiscal,B.Nome,"
-   gSql = gSql & "datamov,vencto,valor,dtpagto,valorpago "
+   gSql = gSql & "dataemissao,datavencto,valor,datapagto,valorpago "
    gSql = gSql & "FROM tab_apagar A, tab_fornece B "
    gSql = gSql & "Where a.codfor = b.codfor"
    gRs.Open gSql, ConDb, adOpenKeyset
@@ -371,15 +371,15 @@ End Sub
 
 Private Sub CmdBaixar_Click()
    If lbaixar = False Then
-      If IsDate(MskdtPagto.Text) Then
+      If IsDate(MskdtPagto.text) Then
          MsgBox "Não Pode baixar Título já baixado", vbOKOnly, "Atenção " & gOperador
          Exit Sub
       End If
       
       Desabilita Me
       Me.FramePagto.Enabled = True
-      Me.MskdtPagto.Text = CDate(Date)
-      Me.TxtValorPago.Text = TxtValor
+      Me.MskdtPagto.text = CDate(Date)
+      Me.TxtValorPago.text = TxtValor
       Me.cmdUpdate.Enabled = False
       suCmdAdd Me  'Habilita e desabilita botoes
       Me.cmdUpdate.Enabled = False
@@ -400,11 +400,11 @@ Private Sub cmdDelete_Click()
     'this may produce an error if you delete the last
     'record or the only record in the recordset
     If MsgBox("Deseja realmente apagar este registro ? ", vbYesNo, "Atenção") = vbYes Then
-       gSql = "delete * from tab_apagar where duplicata = '" & TxtDuplicata.Text & "' AND "
+       gSql = "delete * from tab_apagar where duplicata = '" & TxtDuplicata.text & "' AND "
        gSql = gSql & " codfor = " & Cbofornecedor.ItemData(Cbofornecedor.ListIndex)
-       gSql = gSql & " AND notafiscal = '" & TxtNotafiscal.Text & "'"
-       gSql = gSql & " AND datamov = cdate('" & MskEmissao.Text & "')"
-       gSql = gSql & " AND vencto = cdate('" & MskVencto.Text & "')"
+       gSql = gSql & " AND notafiscal = '" & TxtNotafiscal.text & "'"
+       gSql = gSql & " AND datamov = cdate('" & MskEmissao.text & "')"
+       gSql = gSql & " AND vencto = cdate('" & MskVencto.text & "')"
        ConDb.Execute gSql
        Abre_Le_rst
        Carrega_Grid
@@ -451,52 +451,52 @@ Private Sub cmdUpdate_Click()
       If lbaixar = False Then
          gSql = "UPDATE tab_apagar SET"
          gSql = gSql & " codfor = " & Cbofornecedor.ItemData(Cbofornecedor.ListIndex)
-         gSql = gSql & ",duplicata = '" & Me.TxtDuplicata.Text & "'"
+         gSql = gSql & ",duplicata = '" & Me.TxtDuplicata.text & "'"
          gSql = gSql & ",datamov = "
-         If Me.MskEmissao.Text <> "" Then
-            gSql = gSql & "'" & CDate(Me.MskEmissao.Text) & "'"
+         If Me.MskEmissao.text <> "" Then
+            gSql = gSql & "'" & CDate(Me.MskEmissao.text) & "'"
          Else
             gSql = gSql & "NULL"
          End If
          gSql = gSql & ",vencto = "
-         If Me.MskVencto.Text <> "" Then
-            gSql = gSql & "'" & CDate(Me.MskVencto.Text) & "'"
+         If Me.MskVencto.text <> "" Then
+            gSql = gSql & "'" & CDate(Me.MskVencto.text) & "'"
          Else
             gSql = gSql & "NULL"
          End If
-         gSql = gSql & ",valor = " & Replace(CDbl(f_nulo(Me.TxtValor.Text, 0)), ",", ".")
-         gSql = gSql & ",notafiscal = '" & Me.TxtNotafiscal.Text & "'"
+         gSql = gSql & ",valor = " & Replace(CDbl(f_nulo(Me.TxtValor.text, 0)), ",", ".")
+         gSql = gSql & ",notafiscal = '" & Me.TxtNotafiscal.text & "'"
          gSql = gSql & ",dtpagto = "
-         If Me.MskdtPagto.Text = "__/__/____" Then
+         If Me.MskdtPagto.text = "__/__/____" Then
             gSql = gSql & "NULL"
          Else
-            gSql = gSql & "'" & CDate(Me.MskdtPagto.Text) & "'"
+            gSql = gSql & "'" & CDate(Me.MskdtPagto.text) & "'"
          End If
 
-         gSql = gSql & ",valorpago = " & Replace(CDbl(f_nulo(Me.TxtValorPago.Text, 0)), ",", ".")
+         gSql = gSql & ",valorpago = " & Replace(CDbl(f_nulo(Me.TxtValorPago.text, 0)), ",", ".")
          gSql = gSql & ",operador = '" & gOperador & "'"
          gSql = gSql & ",datatual = Cdate('" & Date & "')"
-         gSql = gSql & "  where duplicata = '" & TxtDuplicata.Text & "' AND "
+         gSql = gSql & "  where duplicata = '" & TxtDuplicata.text & "' AND "
          gSql = gSql & " codfor = " & Cbofornecedor.ItemData(Cbofornecedor.ListIndex)
-         gSql = gSql & " AND notafiscal = '" & TxtNotafiscal.Text & "'"
+         gSql = gSql & " AND notafiscal = '" & TxtNotafiscal.text & "'"
          ConDb.Execute gSql
       Else
          gSql = "UPDATE tab_apagar SET"
          gSql = gSql & " dtpagto = "
-         If Me.MskdtPagto.Text <> "" Then
-            gSql = gSql & "'" & CDate(Me.MskdtPagto.Text) & "'"
+         If Me.MskdtPagto.text <> "" Then
+            gSql = gSql & "'" & CDate(Me.MskdtPagto.text) & "'"
          Else
             MsgBox "Não digitou a data de pagamento ", vbOKOnly, "Atenção " & gOperador
             Exit Sub
             'gSql = gSql & "NULL"
             
          End If
-         gSql = gSql & ",valorpago = " & Replace(CDbl(f_nulo(Me.TxtValorPago.Text, 0)), ",", ".")
+         gSql = gSql & ",valorpago = " & Replace(CDbl(f_nulo(Me.TxtValorPago.text, 0)), ",", ".")
          gSql = gSql & ",operador = '" & gOperador & "'"
          gSql = gSql & ",datatual = Cdate('" & Date & "')"
-         gSql = gSql & "  where duplicata = '" & TxtDuplicata.Text & "' AND "
+         gSql = gSql & "  where duplicata = '" & TxtDuplicata.text & "' AND "
          gSql = gSql & " codfor = " & Cbofornecedor.ItemData(Cbofornecedor.ListIndex)
-         gSql = gSql & " AND notafiscal = '" & TxtNotafiscal.Text & "'"
+         gSql = gSql & " AND notafiscal = '" & TxtNotafiscal.text & "'"
          ConDb.Execute gSql
          lbaixar = False
          FramePagto.Enabled = False
@@ -556,7 +556,7 @@ End Sub
 
 Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
     If KeyCode = vbKeyReturn Then
-       SendKeys "{TAB}"
+       Sendkeys "{TAB}"
        KeyAscii = 0
     End If
 End Sub
@@ -572,26 +572,26 @@ Private Sub suInsert()
     gSql = gSql & "notafiscal,dtpagto,valorpago,"
     gSql = gSql & "operador,datatual) "
     gSql = gSql & "VALUES (" & Cbofornecedor.ItemData(Cbofornecedor.ListIndex) & ",'"
-    gSql = gSql & Me.TxtDuplicata.Text & "',"
-    If Me.MskEmissao.Text <> "" Then
-       gSql = gSql & "CDate('" & Me.MskEmissao.Text & "'),"
+    gSql = gSql & Me.TxtDuplicata.text & "',"
+    If Me.MskEmissao.text <> "" Then
+       gSql = gSql & "CDate('" & Me.MskEmissao.text & "'),"
     Else
        gSql = gSql & "NULL,"
     End If
-    If Me.MskVencto.Text <> "" Then
-       gSql = gSql & "CDate('" & Me.MskVencto.Text & "'),"
+    If Me.MskVencto.text <> "" Then
+       gSql = gSql & "CDate('" & Me.MskVencto.text & "'),"
     Else
        gSql = gSql & "NULL,"
     End If
-    gSql = gSql & Replace(CDbl(f_nulo(Me.TxtValor.Text, 0)), ",", ".") & ",'"
-    gSql = gSql & Me.TxtNotafiscal.Text & "',"
+    gSql = gSql & Replace(CDbl(f_nulo(Me.TxtValor.text, 0)), ",", ".") & ",'"
+    gSql = gSql & Me.TxtNotafiscal.text & "',"
     
-    If Me.MskdtPagto.Text = "__/__/____" Or Me.MskdtPagto.Text = "" Then
+    If Me.MskdtPagto.text = "__/__/____" Or Me.MskdtPagto.text = "" Then
        gSql = gSql & "NULL,"
     Else
-       gSql = gSql & "cdate('" & Me.MskdtPagto.Text & "'),"
+       gSql = gSql & "cdate('" & Me.MskdtPagto.text & "'),"
     End If
-    gSql = gSql & Replace(CDbl(f_nulo(Me.TxtValorPago.Text, 0)), ",", ".") & ",'"
+    gSql = gSql & Replace(CDbl(f_nulo(Me.TxtValorPago.text, 0)), ",", ".") & ",'"
     gSql = gSql & gOperador & "',Cdate('" & Date & "'))"
     ConDb.Execute gSql
     
@@ -600,7 +600,7 @@ End Sub
 Private Sub MskdtPagto_GotFocus()
    With MskdtPagto
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -616,7 +616,7 @@ End Sub
 Private Sub MskEmissao_GotFocus()
    With MskEmissao
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 
@@ -633,7 +633,7 @@ End Sub
 Private Sub MskVencto_GotFocus()
    With MskVencto
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -649,7 +649,7 @@ End Sub
 Private Sub TxtDuplicata_GotFocus()
    With TxtDuplicata
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -657,30 +657,30 @@ End Sub
 Private Sub TxtNotafiscal_GotFocus()
    With TxtNotafiscal
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 End Sub
 
 Private Sub TxtValor_GotFocus()
    With TxtValor
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 End Sub
 
 Private Sub TxtValor_LostFocus()
-   TxtValor.Text = Format(TxtValor.Text, "###,###,##0.00")
+   TxtValor.text = Format(TxtValor.text, "###,###,##0.00")
 End Sub
 
 Private Sub TxtValorPago_GotFocus()
    With TxtValorPago
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 End Sub
 
 Private Sub TxtValorPago_LostFocus()
-   TxtValorPago.Text = Format(TxtValorPago.Text, "###,###,##0.00")
+   TxtValorPago.text = Format(TxtValorPago.text, "###,###,##0.00")
 End Sub
 
 
