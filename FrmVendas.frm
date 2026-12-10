@@ -956,8 +956,10 @@ Private Sub txtCodbar_LostFocus()
           Exit For
        End If
    Next i
-    
+       
    prsCodbarra.Close
+   
+   Call Carrega_combo_precos
    
    Call CmdAddItem_Click
    ' pcCodprod = Format(CboProdutos.ItemData(CboProdutos.ListIndex), "000000")
