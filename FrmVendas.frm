@@ -765,7 +765,7 @@ Private Sub Form_Load()
      
      Call Abre_Le_rst_Produtos
      
-     Carrega_combo_Produtos
+     'Carrega_combo_Produtos
      
      CboProdutos.ListIndex = 0
      TxtQtde.text = 1
@@ -951,7 +951,7 @@ Private Sub txtCodbar_LostFocus()
    ' ID vindo do banco de dados
 
    For i = 0 To CboProdutos.ListCount - 1
-       If CboProdutos.ItemData(i) = prsCodbarra.codprod Then
+       If CboProdutos.ItemData(i) = prsCodbarra!codprod Then
           CboProdutos.ListIndex = i
           Exit For
        End If
@@ -1121,7 +1121,7 @@ Private Sub Abre_Le_rst_Produtos()
    gSql = gSql & " order by descricao "
    prsProduto.Open gSql, ConDb, adOpenKeyset
    Carrega_combo_Produtos
-   prsProduto.Close
+   'prsProduto.Close
 
 End Sub
 Private Sub Carrega_combo_Produtos()
@@ -1137,6 +1137,7 @@ Private Sub Carrega_combo_Produtos()
         .MoveNext
       Loop
   End With
+  prsProduto.Close
      
 End Sub
 Private Sub Abre_Le_rst_tipovend()
