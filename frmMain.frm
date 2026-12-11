@@ -16,8 +16,8 @@ Begin VB.MDIForm frmMain
       Left            =   0
       TabIndex        =   1
       Top             =   0
-      Width           =   11055
-      _ExtentX        =   19500
+      Width           =   28680
+      _ExtentX        =   50588
       _ExtentY        =   1588
       ButtonWidth     =   1561
       ButtonHeight    =   1429
@@ -57,9 +57,9 @@ Begin VB.MDIForm frmMain
       Height          =   255
       Left            =   0
       TabIndex        =   0
-      Top             =   7170
-      Width           =   11055
-      _ExtentX        =   19500
+      Top             =   15180
+      Width           =   28680
+      _ExtentX        =   50588
       _ExtentY        =   450
       SimpleText      =   ""
       _Version        =   327682

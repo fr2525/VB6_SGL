@@ -353,6 +353,7 @@ Private Sub cmdAdd_Click()
    limpa_tela Me
    
    Me.LblCodfor.Caption = ""
+   Me.MskCNPJ.Enabled = True
    Me.MskCNPJ.SetFocus
    Me.cmdUpdate.Enabled = True
    Me.cmddesfaz.Enabled = True

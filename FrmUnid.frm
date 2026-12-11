@@ -127,7 +127,7 @@ Begin VB.Form FrmUnid
       Width           =   3270
    End
    Begin VB.Label Label1 
-      Caption         =   "Descrição"
+      Caption         =   "Descriï¿½ï¿½o"
       Height          =   255
       Left            =   2250
       TabIndex        =   13
@@ -155,7 +155,7 @@ Begin VB.Form FrmUnid
    Begin VB.Label lblTipo 
       Alignment       =   1  'Right Justify
       AutoSize        =   -1  'True
-      Caption         =   "Código:"
+      Caption         =   "Cï¿½digo:"
       Height          =   195
       Index           =   0
       Left            =   645
@@ -165,7 +165,7 @@ Begin VB.Form FrmUnid
       Width           =   540
    End
 End
-Attribute VB_Name = "FrmUNID"
+Attribute VB_Name = "FrmUnid"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
@@ -188,7 +188,7 @@ Private Sub Carrega_Grid()
   MSFlexGrid1.text = "Codigo"
   MSFlexGrid1.ColWidth(0) = 600
   MSFlexGrid1.Col = 1
-  MSFlexGrid1.text = "Descrição"
+  MSFlexGrid1.text = "Descriï¿½ï¿½o"
   MSFlexGrid1.ColWidth(1) = 4000
   MSFlexGrid1.Col = 2
   MSFlexGrid1.text = "Qtdes. por Unidade"
@@ -246,7 +246,7 @@ Private Sub cmdDelete_Click()
     
     'this may produce an error if you delete the last
     'record or the only record in the recordset
-    If MsgBox("Deseja realmente apagar esta Unidade ? ", vbYesNo, "Atenção") = vbYes Then
+    If MsgBox("Deseja realmente apagar esta Unidade ? ", vbYesNo, "Atenï¿½ï¿½o") = vbYes Then
         gSql = "delete * from tipovend where uni_cod = " & Val(Me.Lblcodunid.Caption)
         ConDb.Execute gSql
         gRs.Close
@@ -339,7 +339,7 @@ Private Sub Form_Activate()
     
   Me.Lblcodunid.Caption = ""
   If gRs.BOF And gRs.EOF Then
-      If MsgBox("Arquivo vazio. Incluir dados agora ?", vbYesNo, "Atenção ") = vbYes Then
+      If MsgBox("Arquivo vazio. Incluir dados agora ?", vbYesNo, "Atenï¿½ï¿½o ") = vbYes Then
          gSql = "INSERT INTO tab_uni (uni_des,uni_qtd) "
          gSql = gSql & "VALUES ('" & Me.TxtDescricao.text & "',"
          gSql = gSql & f_nulo(Me.TxtQtde.text, 0) & ")"

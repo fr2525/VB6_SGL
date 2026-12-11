@@ -1,10 +1,10 @@
 VERSION 5.00
-Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "MSFLXGRD.OCX"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
+Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "msflxgrd.ocx"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
 Begin VB.Form frmBalco 
    BorderStyle     =   3  'Fixed Dialog
    Caption         =   "Operadores"
-   ClientHeight    =   3450
+   ClientHeight    =   3900
    ClientLeft      =   3315
    ClientTop       =   2460
    ClientWidth     =   6315
@@ -12,7 +12,7 @@ Begin VB.Form frmBalco
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   3450
+   ScaleHeight     =   3900
    ScaleWidth      =   6315
    ShowInTaskbar   =   0   'False
    Tag             =   "cadvend"
@@ -44,17 +44,18 @@ Begin VB.Form frmBalco
       PromptChar      =   "_"
    End
    Begin MSFlexGridLib.MSFlexGrid MSFlexGrid1 
-      Height          =   1305
+      Height          =   1875
       Left            =   615
       TabIndex        =   18
-      Top             =   960
+      Top             =   900
       Width           =   5085
       _ExtentX        =   8969
-      _ExtentY        =   2302
+      _ExtentY        =   3307
       _Version        =   393216
       Rows            =   5
       Cols            =   6
       FixedCols       =   0
+      ScrollBars      =   2
       SelectionMode   =   1
       FormatString    =   "Código|Nome                                     | Fixo          | Comissão  | Senha   |Nivel"
    End
@@ -62,7 +63,7 @@ Begin VB.Form frmBalco
       Height          =   735
       Left            =   870
       TabIndex        =   1
-      Top             =   2460
+      Top             =   3000
       Width           =   4245
       Begin VB.CommandButton cmdUpdate 
          Caption         =   "&Salvar"
@@ -153,6 +154,7 @@ Begin VB.Form frmBalco
    End
    Begin VB.Label LblNivel 
       AutoSize        =   -1  'True
+      BackStyle       =   0  'Transparent
       Caption         =   "Nível"
       Height          =   195
       Left            =   5190
@@ -171,6 +173,7 @@ Begin VB.Form frmBalco
    End
    Begin VB.Label lblsenha 
       Alignment       =   1  'Right Justify
+      BackStyle       =   0  'Transparent
       Caption         =   "Senha:"
       Height          =   255
       Index           =   4
@@ -182,28 +185,31 @@ Begin VB.Form frmBalco
    End
    Begin VB.Label lblcomissao 
       Alignment       =   1  'Right Justify
+      BackStyle       =   0  'Transparent
       Caption         =   "Comissão:"
       Height          =   255
       Index           =   3
       Left            =   2100
       TabIndex        =   10
       Tag             =   "COMISSAO:"
-      Top             =   450
+      Top             =   480
       Width           =   735
    End
    Begin VB.Label lblfixo 
       Alignment       =   1  'Right Justify
+      BackStyle       =   0  'Transparent
       Caption         =   "Fixo:"
-      Height          =   255
+      Height          =   225
       Index           =   2
       Left            =   120
       TabIndex        =   5
       Tag             =   "SALARIO:"
-      Top             =   420
+      Top             =   450
       Width           =   735
    End
    Begin VB.Label lblNome 
       Alignment       =   1  'Right Justify
+      BackStyle       =   0  'Transparent
       Caption         =   "Nome:"
       Height          =   255
       Index           =   1
@@ -215,6 +221,7 @@ Begin VB.Form frmBalco
    End
    Begin VB.Label lblcodigo 
       Alignment       =   1  'Right Justify
+      BackStyle       =   0  'Transparent
       Caption         =   "Código:"
       Height          =   255
       Index           =   0
@@ -239,11 +246,11 @@ Private Sub Carrega_tela()
    limpa_tela Me
    'Carrega a tela com os dados do registro
    Me.LblCodvend = gRs!codoperador
-   Me.TxtNome.Text = gRs!nome
-   Me.MskFixo.Text = Format(gRs!salario, "R$#,##0.00;(R$#,##0.00)")
-   Me.txtComissao.Text = Format(gRs!comissao / 100, "##0%")
-   Me.TxtSenha.Text = fuEncript(gRs!senha, "oyster")
-   Me.TxtNivel.Text = gRs("nivel")
+   Me.TxtNome.text = gRs!nome
+   Me.MskFixo.text = Format(gRs!salario, "R$#,##0.00;(R$#,##0.00)")
+   Me.txtComissao.text = Format(gRs!comissao / 100, "##0%")
+   Me.TxtSenha.text = fuEncript(gRs!senha, "oyster")
+   Me.TxtNivel.text = gRs("nivel")
    
 End Sub
 Private Sub Carrega_Grid()
@@ -264,15 +271,15 @@ Private Sub Carrega_Grid()
          MSFlexGrid1.Rows = MSFlexGrid1.Rows + 1
          MSFlexGrid1.Row = MSFlexGrid1.Rows - 1
             
-         MSFlexGrid1.Col = 0: MSFlexGrid1.Text = f_nulo(!codoperador, "")
-         MSFlexGrid1.Col = 1: MSFlexGrid1.Text = f_nulo(!nome, "")
-         MSFlexGrid1.Col = 2: MSFlexGrid1.Text = Format(f_nulo(!salario, 0), "0.00")
-         MSFlexGrid1.Col = 3: MSFlexGrid1.Text = Format(f_nulo(!comissao / 100, 0), "##0%")
+         MSFlexGrid1.Col = 0: MSFlexGrid1.text = f_nulo(!codoperador, "")
+         MSFlexGrid1.Col = 1: MSFlexGrid1.text = f_nulo(!nome, "")
+         MSFlexGrid1.Col = 2: MSFlexGrid1.text = Format(f_nulo(!salario, 0), "0.00")
+         MSFlexGrid1.Col = 3: MSFlexGrid1.text = Format(f_nulo(!comissao / 100, 0), "##0%")
          
          MSFlexGrid1.Col = 4: MSFlexGrid1.ColWidth(4) = 0
-                              MSFlexGrid1.Text = Format(fuEncript(f_nulo(!senha, ""), "oyster"), "******")
+                              MSFlexGrid1.text = Format(fuEncript(f_nulo(!senha, ""), "oyster"), "******")
          
-         MSFlexGrid1.Col = 5: MSFlexGrid1.Text = f_nulo(!nivel, "")
+         MSFlexGrid1.Col = 5: MSFlexGrid1.text = f_nulo(!nivel, "")
          .MoveNext
          
        Loop
@@ -288,7 +295,7 @@ Private Sub cmdAdd_Click()
    limpa_tela Me
    
    Me.MskFixo.Enabled = True
-   Me.MskFixo.Text = ""
+   Me.MskFixo.text = ""
    Me.LblCodvend.Caption = ""
    Me.TxtNome.SetFocus
    suCmdAdd Me  'Habilita e desabilita botoes
@@ -340,17 +347,17 @@ Private Sub cmdUpdate_Click()
    gRs.Close
    If lIncluir Then
       gSql = "INSERT INTO tab_operador (Nome,senha,salario,comissao,nivel,operador,datatual) "
-      gSql = gSql & "VALUES ('" & Me.TxtNome.Text & "','" & fuEncript(Me.TxtSenha.Text, "oyster") & "',"
-      gSql = gSql & Val(Me.MskFixo.Text) & "," & Val(Me.txtComissao.Text)
-      gSql = gSql & "," & Val(Me.TxtNivel.Text)
+      gSql = gSql & "VALUES ('" & Me.TxtNome.text & "','" & fuEncript(Me.TxtSenha.text, "oyster") & "',"
+      gSql = gSql & Val(Me.MskFixo.text) & "," & Val(Me.txtComissao.text)
+      gSql = gSql & "," & Val(Me.TxtNivel.text)
       gSql = gSql & ",'" & gOperador & "',Cdate('" & Date & "')) "
       ConDb.Execute gSql
       lIncluir = False
    Else
-      gSql = "UPDATE tab_operador SET Nome = '" & Me.TxtNome.Text & "', senha = '"
-      gSql = gSql & fuEncript(Me.TxtSenha.Text, "oyster") & "', salario = " & Val(Me.MskFixo.Text) & ","
-      gSql = gSql & "comissao = " & Val(Me.txtComissao.Text)
-      gSql = gSql & ",nivel = " & Val(Me.TxtNivel.Text)
+      gSql = "UPDATE tab_operador SET Nome = '" & Me.TxtNome.text & "', senha = '"
+      gSql = gSql & fuEncript(Me.TxtSenha.text, "oyster") & "', salario = " & Val(Me.MskFixo.text) & ","
+      gSql = gSql & "comissao = " & Val(Me.txtComissao.text)
+      gSql = gSql & ",nivel = " & Val(Me.TxtNivel.text)
       gSql = gSql & " ,operador = '" & gOperador & "', datatual = cDate('" & Date & "')"
       gSql = gSql & " WHERE codoperador = " & Val(Me.LblCodvend.Caption)
       ConDb.Execute gSql
@@ -359,7 +366,7 @@ Private Sub cmdUpdate_Click()
                               
    'Deixa os textbox desabilitados
    Me.MskFixo.Enabled = False
-   Me.MskFixo.Text = ""
+   Me.MskFixo.text = ""
    
    Abre_Le_rst
    Carrega_Grid
@@ -383,11 +390,11 @@ Private Sub Form_Activate()
       If MsgBox("Arquivo vazio. Incluir dados agora ?", vbYesNo, "Atenção ") = vbYes Then
          gSql = "INSERT INTO tab_operador (Nome,senha,nivel,salario,"
          gSql = gSql & "comissao,operador, datatual) "
-         gSql = gSql & " VALUES ( '" & f_nulo(Me.TxtNome.Text, " ") & "','"
-         gSql = gSql & f_nulo(Me.TxtSenha.Text, " ") & "',"
-         gSql = gSql & Val(Me.TxtNivel.Text) & ","
-         gSql = gSql & Val(Me.MskFixo.Text) & ","
-         gSql = gSql & Val(Me.txtComissao.Text) & ",'"
+         gSql = gSql & " VALUES ( '" & f_nulo(Me.TxtNome.text, " ") & "','"
+         gSql = gSql & f_nulo(Me.TxtSenha.text, " ") & "',"
+         gSql = gSql & Val(Me.TxtNivel.text) & ","
+         gSql = gSql & Val(Me.MskFixo.text) & ","
+         gSql = gSql & Val(Me.txtComissao.text) & ",'"
          gSql = gSql & gOperador & "'," & Date & ")"
          ConDb.Execute gSql
          gRs.Close
@@ -414,7 +421,7 @@ Private Sub Form_Activate()
 End Sub
 
 Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
-  If KeyCode = vbKeyReturn Then SendKeys "{TAB}"
+  If KeyCode = vbKeyReturn Then Sendkeys "{TAB}"
      
 End Sub
 Private Sub Form_Load()
@@ -454,12 +461,12 @@ Dim oldrow As Long
     .Refresh
     .Row = oldrow
     
-    .Col = 0:   LblCodvend.Caption = .Text: .CellBackColor = vbYellow
-    .Col = 1:   TxtNome.Text = .Text: .CellBackColor = vbYellow
-    .Col = 2:   MskFixo.Text = .Text: .CellBackColor = vbYellow
-    .Col = 3:   txtComissao.Text = .Text: .CellBackColor = vbYellow
-    .Col = 4:   TxtSenha.Text = .Text: .CellBackColor = vbYellow
-    .Col = 5:   TxtNivel.Text = .Text: .CellBackColor = vbYellow
+    .Col = 0:   LblCodvend.Caption = .text: .CellBackColor = vbYellow
+    .Col = 1:   TxtNome.text = .text: .CellBackColor = vbYellow
+    .Col = 2:   MskFixo.text = .text: .CellBackColor = vbYellow
+    .Col = 3:   txtComissao.text = .text: .CellBackColor = vbYellow
+    .Col = 4:   TxtSenha.text = .text: .CellBackColor = vbYellow
+    .Col = 5:   TxtNivel.text = .text: .CellBackColor = vbYellow
     .Redraw = True
     .TopRow = .Row
     

@@ -1,7 +1,6 @@
 VERSION 5.00
-Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "MSFLXGRD.OCX"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
-Object = "{00025600-0000-0000-C000-000000000046}#4.6#0"; "CRYSTL32.OCX"
+Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "msflxgrd.ocx"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
 Begin VB.Form FrmCompras 
    Caption         =   "Entrada de Mercadorias - <ESC> Sai"
    ClientHeight    =   7815
@@ -12,13 +11,6 @@ Begin VB.Form FrmCompras
    LinkTopic       =   "Form1"
    ScaleHeight     =   7815
    ScaleWidth      =   10110
-   Begin Crystal.CrystalReport CrRelcomp 
-      Left            =   9750
-      Top             =   1050
-      _ExtentX        =   741
-      _ExtentY        =   741
-      _Version        =   262150
-   End
    Begin VB.Frame FraNotafiscal 
       Caption         =   "Nota Fiscal"
       Enabled         =   0   'False
@@ -670,9 +662,9 @@ End Sub
 
 Private Sub CmdAltDup_Click()
   With MSFlxGridDup
-     .Col = 0:    Me.TxtNumdup = .Text
-     .Col = 1:    Me.TxtVencto = .Text
-     .Col = 2:    Me.TxtValorDup = .Text
+     .Col = 0:    Me.TxtNumdup = .text
+     .Col = 1:    Me.TxtVencto = .text
+     .Col = 2:    Me.TxtValorDup = .text
      
      'MsflexgridItens.Enabled = True
      If .Rows <= 2 Then
@@ -691,16 +683,16 @@ Private Sub CmdAlterar_Click()
   With MSFlexGridItens
      .Col = 0
      For i = 0 To CboProdutos.ListCount - 1
-         If CboProdutos.ItemData(i) = .Text Then
+         If CboProdutos.ItemData(i) = .text Then
             CboProdutos.ListIndex = i
             Exit For
          End If
      Next
      'Me.Txtreferencia = .Text
      .Col = 2
-     Me.TxtQtde = .Text
+     Me.TxtQtde = .text
      .Col = 3
-     Me.TxtPrecocusto.Text = .Text
+     Me.TxtPrecocusto.text = .text
      'MsflexgridItens.Enabled = True
      If .Rows <= 2 Then
         .Clear
@@ -802,16 +794,16 @@ Private Sub Form_Activate()
    MSFlexGridItens.Rows = 1
    MSFlexGridItens.Row = 0
    MSFlexGridItens.Col = 0
-   MSFlexGridItens.Text = "Codigo"
+   MSFlexGridItens.text = "Codigo"
    MSFlexGridItens.Col = 1
    MSFlexGridItens.ColWidth(1) = 4330
-   MSFlexGridItens.Text = "Descricao                      "
+   MSFlexGridItens.text = "Descricao                      "
    MSFlexGridItens.Col = 2
-   MSFlexGridItens.Text = "Qtde."
+   MSFlexGridItens.text = "Qtde."
    MSFlexGridItens.Col = 3
-   MSFlexGridItens.Text = "Preço Unit."
+   MSFlexGridItens.text = "Preço Unit."
    MSFlexGridItens.Col = 4
-   MSFlexGridItens.Text = "Total Item"
+   MSFlexGridItens.text = "Total Item"
 
 If gnSequencia = 0 Then
      gSql = "SELECT MAX(VAL(numped)) AS sequencia FROM tab_compra "
@@ -831,8 +823,8 @@ If gnSequencia = 0 Then
      pRsSequencia.Close
      
      Call Abre_Le_rst_fornec
-     TxtQtde.Text = 1
-     MskDtPedido.Text = Format(Date, "dd/mm/yyyy")
+     TxtQtde.text = 1
+     MskDtPedido.text = Format(Date, "dd/mm/yyyy")
      MskDtPedido.SetFocus
     
      'Cbofornece.SetFocus
@@ -912,7 +904,7 @@ End Sub
 
 Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
    If KeyCode = vbKeyReturn Then
-      SendKeys "{TAB}"
+      Sendkeys "{TAB}"
       KeyAscii = 0
    End If
    If KeyCode = vbKeyEscape Then Unload Me
@@ -978,7 +970,7 @@ End Sub
 Private Sub MskDataNf_gotfocus()
    With MskDataNF
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -998,7 +990,7 @@ End Sub
 Private Sub MskVencto_GotFocus()
    With MskVencto
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -1018,7 +1010,7 @@ End Sub
 Private Sub TxtDuplicata_GotFocus()
    With TxtDuplicata
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -1031,7 +1023,7 @@ End Sub
 Private Sub TxtNotafiscal_GotFocus()
   With TxtNotafiscal
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -1054,7 +1046,7 @@ End Sub
 Private Sub TxtPrecocusto_GotFocus()
   With TxtPrecocusto
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -1064,22 +1056,22 @@ Private Sub TxtPrecocusto_KeyPress(KeyAscii As Integer)
 End Sub
 
 Private Sub TxtPrecocusto_LostFocus()
-   TxtPrecocusto.Text = Format(TxtPrecocusto.Text, "###,###,##0.000")
-   If Len(TxtPrecocusto.Text) = 0 Then
+   TxtPrecocusto.text = Format(TxtPrecocusto.text, "###,###,##0.000")
+   If Len(TxtPrecocusto.text) = 0 Then
       MsgBox "Favor preencher o preço", vbOKOnly, "Atenção " & gOperador
       TxtPrecocusto.SetFocus
       Exit Sub
    End If
-   If CDbl(TxtPrecocusto.Text) = 0 Then
+   If CDbl(TxtPrecocusto.text) = 0 Then
       MsgBox "Preço zerado.", vbOKOnly, "Atenção " & gOperador
       TxtPrecocusto.SetFocus
       Exit Sub
    End If
    
-   pnTotitem = CDbl(TxtQtde.Text) * CDbl(TxtPrecocusto.Text)
+   pnTotitem = CDbl(TxtQtde.text) * CDbl(TxtPrecocusto.text)
    MSFlexGridItens.AddItem CboProdutos.ItemData(CboProdutos.ListIndex) & vbTab _
-                         & CboProdutos.Text & vbTab _
-                         & Format(TxtQtde.Text, "###0") & vbTab & TxtPrecocusto.Text & _
+                         & CboProdutos.text & vbTab _
+                         & Format(TxtQtde.text, "###0") & vbTab & TxtPrecocusto.text & _
                            vbTab & Format(pnTotitem, "###,##0.000")
    Call sutotal
    'TxtReferencia.Text = ""
@@ -1095,7 +1087,7 @@ End Sub
 Private Sub TxtQtde_GotFocus()
   With TxtQtde
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -1108,11 +1100,11 @@ Private Sub suAtualizaNota()
   With MSFlexGridItens
      For i = 1 To .Rows - 1
         .Col = 0
-        pcCodprod = .Text
+        pcCodprod = .text
         .Col = 2
-        pnQtde = Val(.Text)
+        pnQtde = Val(.text)
         .Col = 3
-        pnPreco = CDbl(.Text)
+        pnPreco = CDbl(.text)
         '*--> Atualiza Preços de custo e de venda
         gSql = "Select codprod,precocusto,prevenda1,prevenda2,prevenda3,"
         gSql = gSql & "prevenda4,prevenda5 FROM tab_produtos"
@@ -1205,11 +1197,11 @@ Private Sub suAtualizaItens()
      
      For i = 1 To .Rows - 1
         .Col = 0
-        pcCodprod = .Text
+        pcCodprod = .text
         .Col = 2
-        pnQtdeP = Val(.Text)
+        pnQtdeP = Val(.text)
         .Col = 3
-        pnPreco = CDbl(.Text)
+        pnPreco = CDbl(.text)
         'gSql = "select precocusto from tab_produtos where codprod = '" & pcCodprod & "'"
         'prscusto.Open gSql, ConDb
         'pnCusto = IIf(IsNull(prscusto!precocusto), 0, prscusto!precocusto)
@@ -1251,8 +1243,8 @@ Private Sub suCarregaPedido()
       Unload Me
    End If
       
-   Me.MskDtPedido.Text = Format(gRs!dataped, "dd/mm/yyyy")
-   Me.MskDtEntrega.Text = Format(f_nulo(gRs!dtprevista, "__/__/____"), "dd/mm/yyyy")
+   Me.MskDtPedido.text = Format(gRs!dataped, "dd/mm/yyyy")
+   Me.MskDtEntrega.text = Format(f_nulo(gRs!dtprevista, "__/__/____"), "dd/mm/yyyy")
       
    Call Abre_Le_rst_fornec   'Carrega o combo de Fornecedores
    
@@ -1267,7 +1259,7 @@ Private Sub suCarregaPedido()
    
    Call Abre_Le_rst_Produtos
    CboProdutos.ListIndex = 0
-   TxtQtde.Text = 1
+   TxtQtde.text = 1
    
    gSql = "select tab_itemcompra.codprod,tab_produtos.descricao,qtde,precounit, qtde * precounit as totalitem "
    gSql = gSql & " from tab_itemcompra,tab_produtos "
@@ -1298,11 +1290,11 @@ Private Sub suCarregaPedido()
        pnQtdeP = gRs!qtde
        MSFlexGridItens.Rows = MSFlexGridItens.Rows + 1
        MSFlexGridItens.Row = MSFlexGridItens.Rows - 1
-       MSFlexGridItens.Col = 0: MSFlexGridItens.Text = "" & !codprod
-       MSFlexGridItens.Col = 1: MSFlexGridItens.Text = "" & !descricao
-       MSFlexGridItens.Col = 2: MSFlexGridItens.Text = f_nulo(pnQtdeP, 0)
-       MSFlexGridItens.Col = 3: MSFlexGridItens.Text = Format(f_nulo(!precounit, 0), "###,##0.000")
-       MSFlexGridItens.Col = 4: MSFlexGridItens.Text = Format(f_nulo(!totalitem, 0), "###,##0.000")
+       MSFlexGridItens.Col = 0: MSFlexGridItens.text = "" & !codprod
+       MSFlexGridItens.Col = 1: MSFlexGridItens.text = "" & !descricao
+       MSFlexGridItens.Col = 2: MSFlexGridItens.text = f_nulo(pnQtdeP, 0)
+       MSFlexGridItens.Col = 3: MSFlexGridItens.text = Format(f_nulo(!precounit, 0), "###,##0.000")
+       MSFlexGridItens.Col = 4: MSFlexGridItens.text = Format(f_nulo(!totalitem, 0), "###,##0.000")
         
        .MoveNext
          
@@ -1323,7 +1315,7 @@ Private Sub sutotal()
    For i = 1 To MSFlexGridItens.Rows - 1
        MSFlexGridItens.Row = i
        MSFlexGridItens.Col = 4
-       pnTotped = pnTotped + CDbl(MSFlexGridItens.Text)
+       pnTotped = pnTotped + CDbl(MSFlexGridItens.text)
    Next
    LblTotaldoPedido.Caption = Format(pnTotped, "###,###,##0.00")
 End Sub
@@ -1333,17 +1325,17 @@ Private Sub suAtualizaAPagar()
   
   For i = 1 To .Rows - 1
      .Col = 0
-     pcNumDup = .Text
+     pcNumDup = .text
      .Col = 1
-     pdVencto = .Text
+     pdVencto = .text
      .Col = 2
-     pnValordup = Val(.Text)
+     pnValordup = Val(.text)
      
      gSql = "INSERT INTO tab_apagar (codfor,duplicata,datamov,vencto,valor,"
      gSql = gSql & "notafiscal,operador,datatual) "
      gSql = gSql & " Values('" & pnCodfor & "','"
      gSql = gSql & pcNumDup & "',Cdate('" & Date & "'),Cdate('" & pdVencto & "'),"
-     gSql = gSql & Replace(pnValordup, ",", ".") & ",'" & TxtNotafiscal.Text & "'"
+     gSql = gSql & Replace(pnValordup, ",", ".") & ",'" & TxtNotafiscal.text & "'"
      gSql = gSql & ",'" & gOperador & "',Cdate('" & Date & "'))"
      ConDb.Execute gSql
   
@@ -1355,7 +1347,7 @@ End Sub
 Private Sub TxtValorDup_GotFocus()
   With TxtValorDup
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub
@@ -1369,7 +1361,7 @@ Private Sub TxtValorDup_LostFocus()
    pnTotDup = 0
    For i = 1 To MSFlxGridDup.Rows - 1
        MSFlxGridDup.Row = i
-       pnTotDup = pnTotDup + CDbl(MSFlxGridDup.Text)
+       pnTotDup = pnTotDup + CDbl(MSFlxGridDup.text)
    Next
    Me.LblTotdup.Caption = Format(pnTotDup, "###,##0.00")
 End Sub
@@ -1377,7 +1369,7 @@ End Sub
 Private Sub TxtVencto_GotFocus()
   With TxtVencto
       .SelStart = 0
-      .SelLength = Len(.Text)
+      .SelLength = Len(.text)
    End With
 
 End Sub

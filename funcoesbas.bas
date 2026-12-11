@@ -880,6 +880,11 @@ Public Sub limpa_tela(frm As Form)
      If TypeOf frm.Controls(i) Is ComboBox Then
           frm.Controls(i).Enabled = True
      End If
+     If TypeOf frm.Controls(i) Is MaskEdBox Then
+          frm.Controls(i).Enabled = True
+          frm.Controls(i).text = ""
+     End If
+
 Next i
    
 End Sub

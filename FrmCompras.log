@@ -1,1 +1,4 @@
 Line 15: Class Crystal.CrystalReport of control CrRelcomp was not a loaded control class.
+Line 18: The property name _ExtentX in CrRelcomp is invalid.
+Line 19: The property name _ExtentY in CrRelcomp is invalid.
+Line 20: The property name _Version in CrRelcomp is invalid.
