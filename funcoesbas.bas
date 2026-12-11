@@ -478,6 +478,11 @@ Public Function fuNumeros(KeyAscii As Integer, vlDecimal As Boolean, vlChrEspeci
       End Select
     
 End Function
+Public Function fuAcertaValor(valor) As Double
+    fuAcertaValor = Replace(Replace(f_nulo(valor, 0), ".", ""), ",", ".")
+    
+End Function
+
 
 Public Sub suGravaOrcamento()
   Dim pcCodprod As String

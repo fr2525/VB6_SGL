@@ -26,64 +26,107 @@ Begin VB.Form FrmClientes
       _ExtentY        =   10186
       _Version        =   393216
       Tabs            =   2
+      Tab             =   1
       TabsPerRow      =   2
       TabHeight       =   520
       TabCaption(0)   =   "Lista"
       TabPicture(0)   =   "FrmClientes.frx":0000
-      Tab(0).ControlEnabled=   -1  'True
+      Tab(0).ControlEnabled=   0   'False
       Tab(0).Control(0)=   "MSFlexGrid1"
-      Tab(0).Control(0).Enabled=   0   'False
       Tab(0).ControlCount=   1
       TabCaption(1)   =   "Detalhe"
       TabPicture(1)   =   "FrmClientes.frx":001C
-      Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "TxtInsc_est"
-      Tab(1).Control(1)=   "ChkNegativo"
-      Tab(1).Control(2)=   "TxtSaldo"
-      Tab(1).Control(3)=   "TxtLimite"
-      Tab(1).Control(4)=   "Frame2"
-      Tab(1).Control(5)=   "Frame1"
-      Tab(1).Control(6)=   "TxtNome"
-      Tab(1).Control(7)=   "TxtEndereco"
-      Tab(1).Control(8)=   "TxtBairro"
-      Tab(1).Control(9)=   "TxtCidade"
-      Tab(1).Control(10)=   "TxtUf"
-      Tab(1).Control(11)=   "Txtcgc_cpf"
-      Tab(1).Control(12)=   "TxtRG"
-      Tab(1).Control(13)=   "TxtTelefone"
-      Tab(1).Control(14)=   "TxtCelular"
-      Tab(1).Control(15)=   "TxtDiaAniver"
-      Tab(1).Control(16)=   "TxtMesAniver"
-      Tab(1).Control(17)=   "TxtAnoAniver"
-      Tab(1).Control(18)=   "TxtEmail"
-      Tab(1).Control(19)=   "TxtContato"
-      Tab(1).Control(20)=   "TxtUltimaCompra"
+      Tab(1).ControlEnabled=   -1  'True
+      Tab(1).Control(0)=   "Label2"
+      Tab(1).Control(0).Enabled=   0   'False
+      Tab(1).Control(1)=   "lblCep"
+      Tab(1).Control(1).Enabled=   0   'False
+      Tab(1).Control(2)=   "Label1"
+      Tab(1).Control(2).Enabled=   0   'False
+      Tab(1).Control(3)=   "LblUltimacompra"
+      Tab(1).Control(3).Enabled=   0   'False
+      Tab(1).Control(4)=   "Label11"
+      Tab(1).Control(4).Enabled=   0   'False
+      Tab(1).Control(5)=   "LblAniver"
+      Tab(1).Control(5).Enabled=   0   'False
+      Tab(1).Control(6)=   "Label9"
+      Tab(1).Control(6).Enabled=   0   'False
+      Tab(1).Control(7)=   "LblCelular"
+      Tab(1).Control(7).Enabled=   0   'False
+      Tab(1).Control(8)=   "LblTelefone"
+      Tab(1).Control(8).Enabled=   0   'False
+      Tab(1).Control(9)=   "Lblrg"
+      Tab(1).Control(9).Enabled=   0   'False
+      Tab(1).Control(10)=   "Lblcgc"
+      Tab(1).Control(10).Enabled=   0   'False
+      Tab(1).Control(11)=   "LblUf"
+      Tab(1).Control(11).Enabled=   0   'False
+      Tab(1).Control(12)=   "LblCidade"
+      Tab(1).Control(12).Enabled=   0   'False
+      Tab(1).Control(13)=   "LblBairro"
+      Tab(1).Control(13).Enabled=   0   'False
+      Tab(1).Control(14)=   "LblEnder"
+      Tab(1).Control(14).Enabled=   0   'False
+      Tab(1).Control(15)=   "LblCodclie"
+      Tab(1).Control(15).Enabled=   0   'False
+      Tab(1).Control(16)=   "LblNome(1)"
+      Tab(1).Control(16).Enabled=   0   'False
+      Tab(1).Control(17)=   "lblLabels(0)"
+      Tab(1).Control(17).Enabled=   0   'False
+      Tab(1).Control(18)=   "Label4"
+      Tab(1).Control(18).Enabled=   0   'False
+      Tab(1).Control(19)=   "Label5"
+      Tab(1).Control(19).Enabled=   0   'False
+      Tab(1).Control(20)=   "Label12"
+      Tab(1).Control(20).Enabled=   0   'False
       Tab(1).Control(21)=   "Txtcep"
-      Tab(1).Control(22)=   "Label12"
-      Tab(1).Control(23)=   "Label5"
-      Tab(1).Control(24)=   "Label4"
-      Tab(1).Control(25)=   "lblLabels(0)"
-      Tab(1).Control(26)=   "LblNome(1)"
-      Tab(1).Control(27)=   "LblCodclie"
-      Tab(1).Control(28)=   "LblEnder"
-      Tab(1).Control(29)=   "LblBairro"
-      Tab(1).Control(30)=   "LblCidade"
-      Tab(1).Control(31)=   "LblUf"
-      Tab(1).Control(32)=   "Lblcgc"
-      Tab(1).Control(33)=   "Lblrg"
-      Tab(1).Control(34)=   "LblTelefone"
-      Tab(1).Control(35)=   "LblCelular"
-      Tab(1).Control(36)=   "Label9"
-      Tab(1).Control(37)=   "LblAniver"
-      Tab(1).Control(38)=   "Label11"
-      Tab(1).Control(39)=   "LblUltimacompra"
-      Tab(1).Control(40)=   "Label1"
-      Tab(1).Control(41)=   "lblCep"
-      Tab(1).Control(42)=   "Label2"
+      Tab(1).Control(21).Enabled=   0   'False
+      Tab(1).Control(22)=   "TxtUltimaCompra"
+      Tab(1).Control(22).Enabled=   0   'False
+      Tab(1).Control(23)=   "TxtContato"
+      Tab(1).Control(23).Enabled=   0   'False
+      Tab(1).Control(24)=   "TxtEmail"
+      Tab(1).Control(24).Enabled=   0   'False
+      Tab(1).Control(25)=   "TxtAnoAniver"
+      Tab(1).Control(25).Enabled=   0   'False
+      Tab(1).Control(26)=   "TxtMesAniver"
+      Tab(1).Control(26).Enabled=   0   'False
+      Tab(1).Control(27)=   "TxtDiaAniver"
+      Tab(1).Control(27).Enabled=   0   'False
+      Tab(1).Control(28)=   "TxtCelular"
+      Tab(1).Control(28).Enabled=   0   'False
+      Tab(1).Control(29)=   "TxtTelefone"
+      Tab(1).Control(29).Enabled=   0   'False
+      Tab(1).Control(30)=   "TxtRG"
+      Tab(1).Control(30).Enabled=   0   'False
+      Tab(1).Control(31)=   "Txtcgc_cpf"
+      Tab(1).Control(31).Enabled=   0   'False
+      Tab(1).Control(32)=   "TxtUf"
+      Tab(1).Control(32).Enabled=   0   'False
+      Tab(1).Control(33)=   "TxtCidade"
+      Tab(1).Control(33).Enabled=   0   'False
+      Tab(1).Control(34)=   "TxtBairro"
+      Tab(1).Control(34).Enabled=   0   'False
+      Tab(1).Control(35)=   "TxtEndereco"
+      Tab(1).Control(35).Enabled=   0   'False
+      Tab(1).Control(36)=   "TxtNome"
+      Tab(1).Control(36).Enabled=   0   'False
+      Tab(1).Control(37)=   "Frame1"
+      Tab(1).Control(37).Enabled=   0   'False
+      Tab(1).Control(38)=   "Frame2"
+      Tab(1).Control(38).Enabled=   0   'False
+      Tab(1).Control(39)=   "TxtLimite"
+      Tab(1).Control(39).Enabled=   0   'False
+      Tab(1).Control(40)=   "TxtSaldo"
+      Tab(1).Control(40).Enabled=   0   'False
+      Tab(1).Control(41)=   "ChkNegativo"
+      Tab(1).Control(41).Enabled=   0   'False
+      Tab(1).Control(42)=   "TxtInsc_est"
+      Tab(1).Control(42).Enabled=   0   'False
       Tab(1).ControlCount=   43
       Begin VB.TextBox TxtInsc_est 
          Height          =   285
-         Left            =   -69075
+         Left            =   5925
          TabIndex        =   9
          Top             =   1545
          Width           =   1860
@@ -92,21 +135,21 @@ Begin VB.Form FrmClientes
          Alignment       =   1  'Right Justify
          Caption         =   "Neg.?"
          Height          =   255
-         Left            =   -67980
+         Left            =   7020
          TabIndex        =   20
          Top             =   2565
          Width           =   750
       End
       Begin VB.TextBox TxtSaldo 
          Height          =   285
-         Left            =   -69285
+         Left            =   5715
          TabIndex        =   19
          Top             =   2565
          Width           =   1245
       End
       Begin VB.TextBox TxtLimite 
          Height          =   285
-         Left            =   -71580
+         Left            =   3420
          TabIndex        =   18
          Top             =   2580
          Width           =   1545
@@ -114,7 +157,7 @@ Begin VB.Form FrmClientes
       Begin VB.Frame Frame2 
          Caption         =   "Cobrança"
          Height          =   1455
-         Left            =   -74445
+         Left            =   555
          TabIndex        =   52
          Top             =   3075
          Width           =   6810
@@ -199,7 +242,7 @@ Begin VB.Form FrmClientes
       End
       Begin VB.Frame Frame1 
          Height          =   735
-         Left            =   -73305
+         Left            =   1695
          TabIndex        =   45
          Top             =   4710
          Width           =   4245
@@ -274,84 +317,84 @@ Begin VB.Form FrmClientes
       End
       Begin VB.TextBox TxtNome 
          Height          =   285
-         Left            =   -72690
+         Left            =   2310
          TabIndex        =   1
          Top             =   525
          Width           =   3810
       End
       Begin VB.TextBox TxtEndereco 
          Height          =   285
-         Left            =   -74025
+         Left            =   975
          TabIndex        =   2
          Top             =   855
          Width           =   3600
       End
       Begin VB.TextBox TxtBairro 
          Height          =   285
-         Left            =   -69615
+         Left            =   5385
          TabIndex        =   3
          Top             =   855
          Width           =   2400
       End
       Begin VB.TextBox TxtCidade 
          Height          =   285
-         Left            =   -74040
+         Left            =   960
          TabIndex        =   4
          Top             =   1185
          Width           =   2280
       End
       Begin VB.TextBox TxtUf 
          Height          =   285
-         Left            =   -69630
+         Left            =   5370
          TabIndex        =   5
          Top             =   1185
          Width           =   450
       End
       Begin VB.TextBox Txtcgc_cpf 
          Height          =   285
-         Left            =   -74040
+         Left            =   960
          TabIndex        =   7
          Top             =   1545
          Width           =   1740
       End
       Begin VB.TextBox TxtRG 
          Height          =   285
-         Left            =   -71415
+         Left            =   3585
          TabIndex        =   8
          Top             =   1545
          Width           =   1320
       End
       Begin VB.TextBox TxtTelefone 
          Height          =   285
-         Left            =   -74040
+         Left            =   960
          TabIndex        =   10
          Top             =   1875
          Width           =   1680
       End
       Begin VB.TextBox TxtCelular 
          Height          =   285
-         Left            =   -71415
+         Left            =   3585
          TabIndex        =   11
          Top             =   1905
          Width           =   1320
       End
       Begin VB.TextBox TxtDiaAniver 
          Height          =   285
-         Left            =   -74040
+         Left            =   960
          TabIndex        =   15
          Top             =   2580
          Width           =   285
       End
       Begin VB.TextBox TxtMesAniver 
          Height          =   285
-         Left            =   -73575
+         Left            =   1425
          TabIndex        =   16
          Top             =   2580
          Width           =   285
       End
       Begin VB.TextBox TxtAnoAniver 
          Height          =   285
-         Left            =   -73065
+         Left            =   1935
          TabIndex        =   17
          Top             =   2580
          Width           =   285
@@ -359,15 +402,15 @@ Begin VB.Form FrmClientes
       Begin VB.TextBox TxtEmail 
          Enabled         =   0   'False
          Height          =   285
-         Left            =   -74040
+         Left            =   960
          MaxLength       =   50
          TabIndex        =   13
          Top             =   2235
-         Width           =   2925
+         Width           =   4005
       End
       Begin VB.TextBox TxtContato 
          Height          =   285
-         Left            =   -69285
+         Left            =   5715
          MaxLength       =   50
          TabIndex        =   14
          Top             =   2235
@@ -375,7 +418,7 @@ Begin VB.Form FrmClientes
       End
       Begin MSMask.MaskEdBox TxtUltimaCompra 
          Height          =   285
-         Left            =   -68310
+         Left            =   6690
          TabIndex        =   12
          Top             =   1905
          Width           =   1095
@@ -388,7 +431,7 @@ Begin VB.Form FrmClientes
       End
       Begin MSMask.MaskEdBox Txtcep 
          Height          =   285
-         Left            =   -68400
+         Left            =   6600
          TabIndex        =   6
          Top             =   1185
          Width           =   1185
@@ -401,7 +444,7 @@ Begin VB.Form FrmClientes
       End
       Begin MSFlexGridLib.MSFlexGrid MSFlexGrid1 
          Height          =   4065
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   44
          Top             =   870
          Width           =   7500
@@ -416,7 +459,7 @@ Begin VB.Form FrmClientes
       Begin VB.Label Label12 
          Caption         =   "Insc.Est."
          Height          =   315
-         Left            =   -69885
+         Left            =   5115
          TabIndex        =   60
          Top             =   1560
          Width           =   825
@@ -424,7 +467,7 @@ Begin VB.Form FrmClientes
       Begin VB.Label Label5 
          Caption         =   "Saldo"
          Height          =   195
-         Left            =   -69870
+         Left            =   5130
          TabIndex        =   55
          Top             =   2625
          Width           =   735
@@ -433,7 +476,7 @@ Begin VB.Form FrmClientes
          AutoSize        =   -1  'True
          Caption         =   "Limite"
          Height          =   195
-         Left            =   -72165
+         Left            =   2835
          TabIndex        =   54
          Top             =   2640
          Width           =   405
@@ -444,7 +487,7 @@ Begin VB.Form FrmClientes
          Caption         =   "Código:"
          Height          =   195
          Index           =   0
-         Left            =   -74715
+         Left            =   285
          TabIndex        =   43
          Tag             =   "CODVEND:"
          Top             =   540
@@ -455,7 +498,7 @@ Begin VB.Form FrmClientes
          Caption         =   "Nome:"
          Height          =   255
          Index           =   1
-         Left            =   -73335
+         Left            =   1665
          TabIndex        =   42
          Tag             =   "NOME:"
          Top             =   555
@@ -465,7 +508,7 @@ Begin VB.Form FrmClientes
          Caption         =   "codclie"
          ForeColor       =   &H000000FF&
          Height          =   270
-         Left            =   -73995
+         Left            =   1005
          TabIndex        =   41
          Top             =   540
          Width           =   615
@@ -473,7 +516,7 @@ Begin VB.Form FrmClientes
       Begin VB.Label LblEnder 
          Caption         =   "Endereço"
          Height          =   210
-         Left            =   -74895
+         Left            =   105
          TabIndex        =   40
          Top             =   885
          Width           =   750
@@ -481,7 +524,7 @@ Begin VB.Form FrmClientes
       Begin VB.Label LblBairro 
          Caption         =   "Bairro"
          Height          =   240
-         Left            =   -70260
+         Left            =   4740
          TabIndex        =   39
          Top             =   885
          Width           =   420
@@ -489,7 +532,7 @@ Begin VB.Form FrmClientes
       Begin VB.Label LblCidade 
          Caption         =   "Cidade"
          Height          =   240
-         Left            =   -74715
+         Left            =   285
          TabIndex        =   38
          Top             =   1215
          Width           =   540
@@ -497,7 +540,7 @@ Begin VB.Form FrmClientes
       Begin VB.Label LblUf 
          Caption         =   "Estado"
          Height          =   195
-         Left            =   -70380
+         Left            =   4620
          TabIndex        =   37
          Top             =   1245
          Width           =   555
@@ -505,7 +548,7 @@ Begin VB.Form FrmClientes
       Begin VB.Label Lblcgc 
          Caption         =   "CGC/CPF"
          Height          =   210
-         Left            =   -74865
+         Left            =   135
          TabIndex        =   36
          Top             =   1575
          Width           =   720
@@ -513,7 +556,7 @@ Begin VB.Form FrmClientes
       Begin VB.Label Lblrg 
          Caption         =   "R.G."
          Height          =   210
-         Left            =   -71895
+         Left            =   3105
          TabIndex        =   35
          Top             =   1575
          Width           =   360
@@ -521,7 +564,7 @@ Begin VB.Form FrmClientes
       Begin VB.Label LblTelefone 
          Caption         =   "Telefone"
          Height          =   240
-         Left            =   -74790
+         Left            =   210
          TabIndex        =   34
          Top             =   1905
          Width           =   630
@@ -529,7 +572,7 @@ Begin VB.Form FrmClientes
       Begin VB.Label LblCelular 
          Caption         =   "Celular"
          Height          =   195
-         Left            =   -72075
+         Left            =   2925
          TabIndex        =   33
          Top             =   1935
          Width           =   570
@@ -546,7 +589,7 @@ Begin VB.Form FrmClientes
             Strikethrough   =   0   'False
          EndProperty
          Height          =   165
-         Left            =   -73725
+         Left            =   1275
          TabIndex        =   32
          Top             =   2640
          Width           =   90
@@ -554,7 +597,7 @@ Begin VB.Form FrmClientes
       Begin VB.Label LblAniver 
          Caption         =   "Aniversário"
          Height          =   240
-         Left            =   -74925
+         Left            =   75
          TabIndex        =   31
          Top             =   2610
          Width           =   810
@@ -571,7 +614,7 @@ Begin VB.Form FrmClientes
             Strikethrough   =   0   'False
          EndProperty
          Height          =   210
-         Left            =   -73230
+         Left            =   1770
          TabIndex        =   30
          Top             =   2610
          Width           =   90
@@ -579,7 +622,7 @@ Begin VB.Form FrmClientes
       Begin VB.Label LblUltimacompra 
          Caption         =   "Ultima compra"
          Height          =   240
-         Left            =   -69570
+         Left            =   5430
          TabIndex        =   29
          Top             =   1935
          Width           =   1125
@@ -588,7 +631,7 @@ Begin VB.Form FrmClientes
          Alignment       =   1  'Right Justify
          Caption         =   "e-mail"
          Height          =   285
-         Left            =   -74685
+         Left            =   315
          TabIndex        =   28
          Top             =   2205
          Width           =   525
@@ -597,7 +640,7 @@ Begin VB.Form FrmClientes
          Alignment       =   1  'Right Justify
          Caption         =   "CEP"
          Height          =   255
-         Left            =   -68970
+         Left            =   6030
          TabIndex        =   27
          Top             =   1245
          Width           =   465
@@ -606,7 +649,7 @@ Begin VB.Form FrmClientes
          AutoSize        =   -1  'True
          Caption         =   "Contato"
          Height          =   195
-         Left            =   -69945
+         Left            =   5055
          TabIndex        =   26
          Top             =   2265
          Width           =   555
@@ -762,12 +805,13 @@ Private Sub cmdUpdate_Click()
       gSql = gSql & " email = '" & f_nulo(Me.TxtEmail.text, " ") & "',"
       gSql = gSql & " contato = '" & f_nulo(Me.TxtContato.text, " ") & "',"
       If Me.TxtUltimaCompra.text <> "" Then
-         gSql = gSql & " ultcompra =  '" & CDate(Me.TxtUltimaCompra.text) & "',"
-      Else
-         gSql = gSql & " ultcompra =  '',"
+         gSql = gSql & " ultcompra =  " & CDate(Me.TxtUltimaCompra.text) & ","
+      'Else
+      '   gSql = gSql & " ultcompra =  Cdate(''),"
       End If
-      gSql = gSql & "limite = " & Replace(f_nulo(Me.TxtLimite.text, 0), ",", ".") & ","
-      gSql = gSql & "Saldo = " & Replace(f_nulo(Me.TxtSaldo.text, 0), ",", ".") & ","
+      
+      gSql = gSql & "limite = " & Replace(Replace(f_nulo(Me.TxtLimite.text, 0), ".", ""), ",", ".") & ","
+      gSql = gSql & "saldo = " & Replace(Replace(f_nulo(Me.TxtSaldo.text, 0), ".", ""), ",", ".") & ","
       gSql = gSql & "EndCobra = '" & Me.TxtEndCobra.text & "',"
       gSql = gSql & "Baircobra = '" & Me.TxtBairCobra.text & "',"
       gSql = gSql & "CidaCobra = '" & Me.TxtCidaCobra.text & "',"
@@ -1011,12 +1055,12 @@ Private Sub suInsert()
     gSql = gSql & Me.TxtEmail.text & "','"
     gSql = gSql & Me.TxtContato.text & "',"
     If Me.TxtUltimaCompra.text <> "" Then
-       gSql = gSql & "'" & CDate(Me.TxtUltimaCompra.text) & "','"
+       gSql = gSql & "'" & CDate(Me.TxtUltimaCompra.text) & "',"
     Else
        gSql = gSql & "NULL,"
     End If
-    gSql = gSql & Replace(Me.TxtLimite.text, ",", ".") & ","
-    gSql = gSql & Replace(Me.TxtSaldo.text, ",", ".") & ",'"
+    gSql = gSql & Replace(Replace(f_nulo(Me.TxtLimite.text, 0), ".", ""), ",", ".") & ","
+    gSql = gSql & Replace(Replace(f_nulo(Me.TxtSaldo.text, 0), ".", ""), ",", ".") & ",'"
     gSql = gSql & Me.TxtEndCobra.text & "','"
     gSql = gSql & Me.TxtBairCobra.text & "','"
     gSql = gSql & Me.TxtCidaCobra.text & "','"
@@ -1140,6 +1184,10 @@ End Sub
 
 Private Sub TxtLimite_KeyPress(KeyAscii As Integer)
     If KeyAscii = 13 Or KeyAscii = 9 Then KeyAscii = 0
+    If Not IsNumeric(Chr$(KeyAscii)) Then
+        KeyAscii = 0
+        Exit Sub
+    End If
 End Sub
 
 Private Sub TxtMesAniver_KeyPress(KeyAscii As Integer)
@@ -1171,6 +1219,10 @@ End Sub
 
 Private Sub TxtSaldo_KeyPress(KeyAscii As Integer)
     If KeyAscii = 13 Or KeyAscii = 9 Then KeyAscii = 0
+     If Not IsNumeric(Chr$(KeyAscii)) Then
+         KeyAscii = 0
+         Exit Sub
+     End If
 End Sub
 
 Private Sub TxtTelefone_KeyPress(KeyAscii As Integer)
